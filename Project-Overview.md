@@ -140,6 +140,6 @@ AWS 클라우드 인프라 위에서 동작합니다.
 
 <div align="center">
 
-[◀ 🏠 Home](./Home) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 📄 프로젝트 소개 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [💡 기술 스택 선정 근거 ▶](./기술-스택-선정-근거)
+[◀ 🏠 Home](./Home) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 📄 프로젝트 소개 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [💡 기술 스택 선정 근거 ▶](./Tech-Stack-Decisions)
 
 </div>

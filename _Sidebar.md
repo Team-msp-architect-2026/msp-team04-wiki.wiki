@@ -55,3 +55,8 @@
 * 🚨 [장애 대응 절차서](./장애-대응)
 * 🏷️ [릴리즈 기록](./릴리즈-기록)
 * 💰 [비용 관리](./비용-관리)
+
+---
+> **Project Goal:**
+> *Scalable Reservation System*
+> *& Personalized Recommendation Engine*

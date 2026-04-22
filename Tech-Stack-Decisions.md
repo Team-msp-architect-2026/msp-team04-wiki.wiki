@@ -167,6 +167,6 @@ CloudWatch로 AWS 리소스 메트릭을 수집하고, Grafana 통합 대시보�
 
 <div align="center">
 
-[◀ 프로젝트 소개](./Project-Overview) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [💡 기술 선정 근거] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [아키텍처 ▶](./Architecture)
+[◀ 프로젝트 소개](./Project-Overview) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 💡 기술 선정 근거 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [아키텍처 ▶](./Architecture)
 
 </div>

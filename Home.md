@@ -1,44 +1,101 @@
-# 🧸 MoMent (모먼트) Wiki
+# 🧸 MoMent Wiki
 
-> *Scalable Reservation System & Personalized Recommendation Engine*
-
----
-
-## 이 위키는 무엇인가요?
-
-MoMent 프로젝트의 **설계 결정, 기술 구현, 검증 과정**을 기록한 공간입니다.
-단순한 기능 구현을 넘어, 입학 시즌 트래픽 급증 상황에서도 **선착순 예약 시스템이 안정적으로 동작**하고,
-자녀 프로필 기반 **맞춤 추천 엔진**이 올바르게 작동하는지를 설계하고 검증한 과정을 담고 있습니다.
+> **메가존붙을캠프** · Scalable Reservation System & Personalized Recommendation Engine
 
 ---
 
-## 프로젝트 배경
+흩어진 자녀 교육·돌봄 정보를 통합 분석해 **지금 바로 해야 할 일까지 제안**하는 의사결정 앱.
 
-3세~13세 자녀를 둔 부모들은 교육·돌봄 서비스 정보가 **공공기관, 민간업체, 정부지원금**으로 흩어져 있어
-적합한 서비스를 찾고 예약하는 데 많은 시간과 노력이 필요합니다.
-MoMent는 이 문제를 해결하기 위해 **통합 추천 + 예약 + 정부지원금 안내**를 하나의 플랫폼으로 제공합니다.
+단순 기능 구현을 넘어, 트래픽 폭증·동시성 충돌·인프라 자동화까지 **실무 수준으로 설계**했습니다.
+
+> 왜 이 서비스를 만들었는지 → [❗ 문제 정의](문제-정의) 참고
 
 ---
 
-## 📂 위키 구성
+## 🛠️ 기술 스택
 
-| 섹션 | 내용 |
-|------|------|
-| 📌 프로젝트 | 소개 · 기술 스택 선정 근거 · 아키텍처 · 설치 가이드 |
-| 📝 기획 문서 | 문제 정의 · 페르소나 · 기능 정의서 · 추천 엔진 설계 · 화면 설계서 |
-| 🧩 기술 설계 | 인프라 · API · ERD · 파이프라인 · 예약결제 플로우 · 모니터링 · 보안 |
-| 🚀 이행 문서 | EKS · CI/CD · ArgoCD · Terraform · Redis · 추천엔진 · BE · FE · Monitoring |
-| 🧪 검증 및 개선 | 부하 테스트 · HPA 검증 · Redis 검증 · 트러블슈팅 · 향후 개선 |
-| 🛡️ 운영 | Runbook · 장애 대응 · 릴리즈 기록 · 비용 관리 |
+**📱 Frontend**
+
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
+![Kakao](https://img.shields.io/badge/Kakao_OAuth-FFCD00?style=for-the-badge&logo=kakao&logoColor=000000)
+
+**⚙️ Backend**
+
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Java](https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Batch](https://img.shields.io/badge/Spring_Batch-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
+![QueryDSL](https://img.shields.io/badge/QueryDSL-0078D4?style=for-the-badge&logo=databricks&logoColor=white)
+
+**☁️ Infrastructure**
+
+![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![EKS](https://img.shields.io/badge/EKS-FF9900?style=for-the-badge&logo=amazoneks&logoColor=white)
+![RDS](https://img.shields.io/badge/RDS_PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![ElastiCache](https://img.shields.io/badge/ElastiCache_Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![SQS](https://img.shields.io/badge/SQS+DLQ-FF9900?style=for-the-badge&logo=amazonsqs&logoColor=white)
+![Lambda](https://img.shields.io/badge/Lambda-FF9900?style=for-the-badge&logo=awslambda&logoColor=white)
+![CloudFront](https://img.shields.io/badge/CloudFront-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![WAF](https://img.shields.io/badge/WAF-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![BigQuery](https://img.shields.io/badge/BigQuery-4285F4?style=for-the-badge&logo=googlebigquery&logoColor=white)
+
+**🔧 IaC / CI·CD**
+
+![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=for-the-badge&logo=argo&logoColor=white)
+
+**📊 Monitoring**
+
+![CloudWatch](https://img.shields.io/badge/CloudWatch-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
+![Slack](https://img.shields.io/badge/SNS→Slack-4A154B?style=for-the-badge&logo=slack&logoColor=white)
+
+---
+
+## ⚡ 인프라 핵심 설계
+
+> 모든 기술 선택은 **"왜 이 상황에서 이 기술인가"** 를 기준으로 결정했습니다.
+> AWS Well-Architected 5대 원칙 — 보안 · 안정성 · 성능 · 비용 · 운영 우수성 — 을 설계 전반에 적용했습니다.
+
+| 문제 상황 | 선택한 기술 | 선택 이유 | 결과 |
+|---|---|---|---|
+| 🏫 3월 입학 시즌 트래픽 폭증 | EKS HPA | 트래픽 예측 불가 → 수평 확장이 유일한 답 | Pod 자동 증설 검증 |
+| 🎟️ 선착순 신청 동시 클릭 | Redis 분산 락 | DB 락은 병목 → 캐시 레이어에서 원천 차단 | 중복 신청 0건 |
+| 📡 전국 공공데이터 수집 | Lambda + EventBridge | 상시 서버 불필요 → 서버리스로 비용 절감 | 매일 자동 갱신 |
+| 🔧 인프라 전체 코드화 | Terraform IaC | 환경 재현성 + 협업 일관성 | 명령어 하나로 전체 재현 |
+| 🔒 네트워크 보안 | VPC 3계층 격리 + WAF | Well-Architected 보안 원칙 | 외부 직접 접근 차단 |
+| 💾 DB 고가용성 | RDS PostgreSQL Multi-AZ | Well-Architected 안정성 원칙 | 자동 페일오버 |
+
+---
+
+## 📎 문서 바로가기
+
+| 구분 | 주요 내용 | 바로가기 |
+|---|---|---|
+| ❗ 문제 정의 | 27조 사교육 시장, 정보 파편화 분석 | [바로가기](문제-정의) |
+| ☁️ 인프라 설계 | AWS Well-Architected 기반 전체 설계 | [바로가기](인프라-설계) |
+| 💡 기술 스택 선정 근거 | 왜 이 기술인가 — 비교 분석 | [바로가기](기술-스택-선정-근거) |
+| 🖥️ EKS 클러스터 구축 | 노드 그룹 · HPA 설정 상세 | [바로가기](EKS-클러스터-구축) |
+| 🌿 Terraform IaC 구성 | 모듈 구조 · State Lock · GitHub Actions 연동 | [바로가기](Terraform-IaC-구성) |
+| 🔁 CI/CD 구축 | OIDC 기반 보안 파이프라인 | [바로가기](GitHub-Actions-CICD-구축) |
+| 🔴 Redis 분산 락 | 동시성 처리 구현 & 검증 | [바로가기](Redis-분산-락-구현) |
+| 🦗 부하 테스트 | Locust 시나리오 · 결과 분석 | [바로가기](부하-테스트) |
+| 🔨 트러블슈팅 | 실제 에러 5건 — 증상/원인/해결/교훈 | [바로가기](트러블슈팅) |
 
 ---
 
 ## 👥 팀원
 
 | 역할 | 이름 | GitHub |
-|------|------|--------|
+|---|---|---|
 | 팀장 / PM | 정아름 | [@armddi](https://github.com/armddi) |
 | 팀원 | 김민지 | [@cakefeelsgood](https://github.com/cakefeelsgood) |
 
-📒 [팀 Notion 바로가기](https://www.notion.so/MoMent-349c952c854480b9bbc9d3a8f605d375?source=copy_link)
+📒 [팀 Notion 바로가기](https://www.notion.so/MoMent-349c952c854480b9bbc9d3a8f605d375)
 
+---
+
+<p align="center">
+  <sub>메가존붙을캠프 · MoMent · AWS 기반 확장 가능한 예약 시스템 & 개인화 추천 엔진</sub>
+</p>

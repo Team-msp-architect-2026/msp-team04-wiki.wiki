@@ -59,7 +59,7 @@ MoMent는 **3세~13세 자녀를 둔 부모**를 위한 교육·돌봄 통합 �
 
 ## ⚙️ 기술적 핵심
 
-### 추천 엔진 가중치
+### 🎯 추천 엔진 가중치
 
 자녀 프로필과 필터 입력을 기반으로 아래 공식으로 점수를 계산합니다.
 
@@ -67,13 +67,13 @@ MoMent는 **3세~13세 자녀를 둔 부모**를 위한 교육·돌봄 통합 �
 점수 = 거리×0.30 + 비용×0.25 + 공공우선×0.20 + 연령적합도×0.15 + 신청가능×0.10
 ```
 
-### 선착순 예약 동시성 처리
+### 🔴 선착순 예약 동시성 처리
 
 입학 시즌처럼 수천 명이 동시에 신청하는 상황을 가정합니다.
 DB 락은 병목이 되기 때문에 **ElastiCache Redis 분산 락**으로 캐시 레이어에서 원천 차단하고,
 트래픽 폭증 시 **EKS HPA**가 Pod를 자동으로 수평 확장합니다.
 
-### 공공데이터 자동 수집
+### 📡 공공데이터 자동 수집
 
 NEIS·어린이집·복지로 등 전국 공공데이터를 **Lambda + EventBridge**로 매일 자동 수집하고
 **Spring Batch Chunk 처리**로 정제·적재합니다.
@@ -98,12 +98,31 @@ AWS 클라우드 인프라 위에서 동작합니다.
 
 ## 📅 프로젝트 정보
 
-| | |
-|---|---|
-| 기간 | 2026.04.19 – 2026.06.29 |
-| 소속 | 메가존붙을캠프 · MSP Architect Training 2026 |
-| 팀원 | 정아름 [@armddi](https://github.com/armddi) · 김민지 [@cakefeelsgood](https://github.com/cakefeelsgood) |
-| Notion | [팀 Notion 바로가기](https://www.notion.so/MoMent-349c952c854480b9bbc9d3a8f605d375) |
+<table>
+  <tr>
+    <td>기간</td>
+    <td>2026.04.19 – 2026.06.29</td>
+  </tr>
+  <tr>
+    <td>소속</td>
+    <td>MSP Architect Training 2026</td>
+  </tr>
+  <tr>
+    <td>팀명</td>
+    <td>메가존붙을캠프</td>
+  </tr>
+  <tr>
+    <td rowspan="2">팀원</td>
+    <td>팀장 정아름 · <a href="https://github.com/armddi">@armddi</a></td>
+  </tr>
+  <tr>
+    <td>팀원 김민지 · <a href="https://github.com/cakefeelsgood">@cakefeelsgood</a></td>
+  </tr>
+  <tr>
+    <td>Notion</td>
+    <td><a href="https://www.notion.so/MoMent-349c952c854480b9bbc9d3a8f605d375">팀 Notion 바로가기</a></td>
+  </tr>
+</table>
 
 ---
 

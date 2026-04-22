@@ -62,6 +62,6 @@
 
 <div align="center">
 
-[◀ ❗문제 정의](./Problem-Definition) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 👨‍👩‍👧 페르소나 & 유저 스토리 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⚙️ [기능 정의서 / 요구사항 ▶](./Functional-Specification-Requirements) 
+[◀ ❗문제 정의](./Problem-Definition) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 👨‍👩‍👧 페르소나 & 유저 스토리 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⚙️ [기능 정의서 / 요구사항 ▶](https://github.com/Team-msp-architect-2026/msp-team04/wiki/Functional%E2%80%90Specification%E2%80%90Requirements) 
 
 </div>

@@ -132,7 +132,7 @@
 }
 ```
 
-> `ageGroup`: `INFANT` (0~5세) / `ELEMENTARY_LOW` (6~9세) / `ELEMENTARY_HIGH` (10~13세)
+> `ageGroup`: `INFANT` (0 ~ 5세) / `ELEMENTARY_LOW` (6 ~ 9세) / `ELEMENTARY_HIGH` (10 ~ 13세)
 > `concerns`: `LANGUAGE` `SOCIAL` `CARE` `STUDY` `SELF_DIRECTED` `CAREER`
 
 ---

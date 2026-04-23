@@ -142,6 +142,6 @@ MoMent는:
 
 <div align="center">
 
-[◀ ⚙️ 기능 정의서 / 요구사항](https://github.com/Team-msp-architect-2026/msp-team04/wiki/Functional%E2%80%90Specification%E2%80%90Requirements) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔍 필터링 & 추천 엔진 설계 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [🖼️ 화면 설계서 ▶](./화면-설계서) 
+[◀ ⚙️ 기능 정의서 / 요구사항](https://github.com/Team-msp-architect-2026/msp-team04/wiki/Functional%E2%80%90Specification%E2%80%90Requirements) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔍 필터링 & 추천 엔진 설계 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [🖼️ 화면 설계서 ▶](./Screen-Design-Specification) 
 
 </div>

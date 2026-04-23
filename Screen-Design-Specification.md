@@ -18,6 +18,20 @@
 - 관련 화면 ID: `LGN-001`, `CMN-001`
 - 설명: 로그인 화면과 홈/모집중/커뮤니티 공통 상단바 및 GNB 화면을 포함합니다.
 
+
+<p align="center">
+  <img width="800" alt="MoMent_화면설계서_v0 1_page-0004" src="https://github.com/user-attachments/assets/4e254d84-e3a8-458c-a1b4-3dbf2707715f" />
+</p>
+
+<p align="center">
+  <img width="800" alt="MoMent_화면설계서_v0 1_page-0005" src="https://github.com/user-attachments/assets/81fae595-5acd-40f9-951b-f691a03de04f" />
+</p>
+
+
+
+
+
+
 </details>
 
 <br>

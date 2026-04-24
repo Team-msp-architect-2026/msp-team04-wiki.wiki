@@ -23,6 +23,13 @@
 * 🧾 [API 명세서](./API-Specification)
 * 📊 [데이터 모델 및 ERD](./ERD)
 * 🗂️ [공공데이터 파이프라인 설계](./공공데이터-파이프라인)
+<!-- AI Section -->
+
+* 🤖 [LLM 아키텍처 설계](./LLM-Architecture)
+* 🔍 [검색 & 임베딩 설계](./Embedding-Search-Design)
+
+<!-- End AI -->
+
 * 💳 [예약·결제 플로우 설계](./예약-결제-플로우)
 * 📈 [모니터링 및 로깅 설계](./모니터링-로깅)
 * 🔒 [보안 정책](./보안-정책)
@@ -35,7 +42,12 @@
 * 🐙 [ArgoCD GitOps 구성](./ArgoCD-구성)
 * 🌿 [Terraform IaC 구성](./Terraform-구성)
 * 🔴 [Redis 분산 락 구현](./Redis-분산락)
-* 🤖 [추천 엔진 구현](./추천-엔진-구현)
+<!-- AI Section -->
+
+* 🤖 [LLM 서비스 구현](./LLM-구현)
+* 🔍 [의미 기반 검색 구현](./Semantic-Search-구현)
+
+<!-- End AI -->
 * 🌿 [Backend 구현](./Backend-구현)
 * 📱 [Frontend 구현](./Frontend-구현)
 * 📊 [Monitoring 구축](./Monitoring-구축)
@@ -46,6 +58,7 @@
 * 🦗 [부하 테스트 (Locust)](./부하-테스트)
 * 📈 [HPA 오토스케일 검증](./HPA-검증)
 * 🔴 [Redis 분산 락 검증](./Redis-검증)
+* 🤖 [LLM 응답 품질 검증](./LLM-평가)
 * 🔨 [트러블슈팅](./트러블슈팅)
 * 🔮 [향후 개선 계획](./향후-개선-계획)
 

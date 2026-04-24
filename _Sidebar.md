@@ -37,21 +37,28 @@
 
 ---
 #### 🚀 4. Implementation
-* 🖥️ [EKS 클러스터 구축](./EKS-구축)
-* 🔁 [GitHub Actions CI/CD 구축](./CICD-구축)
-* 🐙 [ArgoCD GitOps 구성](./ArgoCD-구성)
-* 🌿 [Terraform IaC 구성](./Terraform-구성)
-* 🔴 [Redis 분산 락 구현](./Redis-분산락)
-<!-- AI Section -->
+* 🖥️ 인프라 구축
+  - 🖥️ [EKS 클러스터 구축](./EKS-구축)
+  - 🌿 [Terraform IaC 구성](./Terraform-구성)
+  - 🐙 [ArgoCD GitOps 구성](./ArgoCD-구성)
 
-* 🤖 [LLM 서비스 구현](./LLM-구현)
-* 🔍 [의미 기반 검색 구현](./Semantic-Search-구현)
+* 🔁 CI/CD
+  - 🔁 [GitHub Actions CI/CD 구축](./CICD-구축)
 
-<!-- End AI -->
-* 🌿 [Backend 구현](./Backend-구현)
-* 📱 [Frontend 구현](./Frontend-구현)
-* 📊 [Monitoring 구축](./Monitoring-구축)
-* 🗂️ [공공데이터 배치 파이프라인 구축](./배치-파이프라인-구축)
+* 🔴 동시성 처리
+  - 🔴 [Redis 분산 락 구현](./Redis-분산락)
+
+* 🤖 AI 기능 구현
+  - 🤖 [LLM 서비스 구현](./LLM-구현)
+  - 🔍 [의미 기반 검색 구현](./Semantic-Search-구현)
+
+* 🖥️ 서비스 구현
+  - 🌿 [Backend 구현](./Backend-구현)
+  - 📱 [Frontend 구현](./Frontend-구현)
+
+* 📊 운영
+  - 📊 [Monitoring 구축](./Monitoring-구축)
+  - 🗂️ [공공데이터 배치 파이프라인 구축](./배치-파이프라인-구축)
 
 ---
 #### 🧪 5. Validation & Improvement

@@ -149,24 +149,18 @@ remain_capacity 복구
 
 ## ↩️ 환불 처리 흐름
 
-결제 승인 후 사용자가 신청을 취소하면  
+결제 승인 후 사용자가 신청을 취소하면 
 결제 취소/환불 처리 후 좌석을 복구합니다.
 
-```text
-사용자 신청 취소 요청
-  ↓
-신청 상태 확인
-  ↓
-결제 승인 여부 확인
-  ↓
-토스페이먼츠 결제 취소 요청
-  ↓
-payment 상태 CANCELLED 변경
-  ↓
-application 상태 CANCELLED 변경
-  ↓
-remain_capacity 복구
-```
+
+
+<p align="center">
+  <img width="520" alt="환불처리" src="https://github.com/user-attachments/assets/c38417a9-a61b-4ee3-ba1b-55d1c77936a8" />
+</p>
+
+
+<br>
+
 
 | 상황 | 처리 |
 |---|---|

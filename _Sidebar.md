@@ -21,6 +21,7 @@
 #### 🧩 3. Technical Design
 * ☁️ [인프라 설계](./Infra‐Architected‐Framework)
 * 🔁 [CI/CD 설계](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/CI-CD)
+* 🧭 [ArgoCD GitOps 설계](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/ArgoCD-GitOps)
 * 🧾 [API 명세서](./API-Specification)
 * 📊 [데이터 모델 및 ERD](./ERD)
 * 🗂️ [공공데이터 파이프라인 설계](./Public‐Data‐Pipeline)
@@ -32,7 +33,7 @@
 <!-- End AI -->
 
 * 💳 [예약·결제 플로우 설계](./예약-결제-플로우)
-* 📈 [모니터링 및 로깅 설계](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/Monitoring%E2%80%90Logging)
+* 📈 [모니터링 및 로깅 설계](./Monitoring-Logging)
 * 🔒 [보안 정책](./보안-정책)
 * ⚡ [성능 및 확장 전략](./Performance-and-Scalability-Strategy)
 

@@ -7,6 +7,10 @@
 ---
  
 ## 1. 전체 AWS 아키텍처 개요
+
+> 아래 다이어그램은 MoMent 인프라 전체 구성을 나타냅니다.
+<img width="1080" height="1076" alt="image" src="https://github.com/user-attachments/assets/d93258f0-f23c-4df4-9802-6d741162fb70" />
+
  
 MoMent 인프라는 **모바일 앱 → 진입 계층 → 애플리케이션 계층 → 데이터 계층** 흐름으로 구성된다.
  

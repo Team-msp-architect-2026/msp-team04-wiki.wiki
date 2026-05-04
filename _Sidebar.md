@@ -14,7 +14,7 @@
 * ❗ [문제 정의](./Problem-Definition)
 * 👨‍👩‍👧 [페르소나 & 유저 스토리](./Persona-&-User-Story)
 * ⚙️ [기능 정의서 / 요구사항](https://github.com/Team-msp-architect-2026/msp-team04/wiki/Functional%E2%80%90Specification%E2%80%90Requirements)
-* 🔍 [필터링 & 추천 엔진 설계](./Filtering-Recommendation-Engine-Design)
+* 🔍 [필터링 & 추천 엔진 설계](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/Filtering-Recommendation-Engine-Design)
 * 🖼️ [화면 설계서](./Screen-Design-Specification)
 
 ---

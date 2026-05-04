@@ -241,6 +241,8 @@ IRSA(IAM Roles for Service Accounts): EKS OIDC Provider를 통해 Pod별 IAM Rol
  
 ---
  
-## 관련 이슈
- 
-- [M0-WIKI-01] 위키 — 인프라 설계 문서 #89
+<div align="center">
+
+[◀ 🚀 설치 가이드](./설치-가이드) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ☁️ 인프라 설계&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 👨‍👩‍👧 [페르소나 & 유저 스토리 ▶](./Persona-&-User-Story) 
+
+</div>

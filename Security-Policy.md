@@ -28,15 +28,11 @@ MoMent는 사용자 정보, 자녀 프로필, 신청·결제 정보를 다루기
 외부에서 직접 접근 가능한 리소스는 ALB로 제한하고,  
 EKS, RDS, Redis는 Private Subnet에 배치합니다.
 
-```text
-Internet
-  ↓
-ALB (Public Subnet)
-  ↓
-EKS Backend Pod (Private App Subnet)
-  ↓
-RDS / Redis (Private Data Subnet)
-```
+
+<p align="center">
+  <img width="380" alt="Image 2026년 5월 4일 오후 12_37_44" src="https://github.com/user-attachments/assets/2bd8a936-9dd8-469c-bd84-647b998c40b8" />
+</p>
+
 
 | 계층 | 주요 리소스 | 보안 기준 |
 |---|---|---|

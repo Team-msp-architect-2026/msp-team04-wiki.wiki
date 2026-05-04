@@ -25,25 +25,12 @@
 
 ## 🔁 전체 처리 흐름
 
-```text
-앱
-  ↓
-API 서버
-  ↓
-Redis 분산 락 획득
-  ↓
-잔여 좌석 확인
-  ↓
-DB 신청 정보 저장
-  ↓
-좌석 임시 차감
-  ↓
-Redis 락 해제
-  ↓
-토스페이먼츠 결제 진행
-  ↓
-결제 승인 성공 시 신청 확정
-```
+
+
+<p align="center">
+  <img width="420" alt="Image 2026년 5월 4일 오후 12_37_44" src="https://github.com/user-attachments/assets/fb9aaefe-d396-4afe-9560-a21b782cd428" />
+</p>
+
 
 ---
 
@@ -94,23 +81,16 @@ Lock 획득 실패
 
 ## 💳 토스페이먼츠 결제 흐름
 
-토스페이먼츠 결제는 **결제 준비 → 위젯 로딩 → 결제 인증 → 승인 확인 → DB 저장** 흐름으로 처리합니다.
 
-```text
-결제 준비
-  ↓
-토스 결제 위젯 로딩
-  ↓
-사용자 결제 진행
-  ↓
-paymentKey, orderId, amount 반환
-  ↓
-서버에서 금액 검증
-  ↓
-confirm 처리
-  ↓
-결제 결과 DB 저장
-```
+
+<p align="center">
+  <img width="520" alt="결제과정단계" src="https://github.com/user-attachments/assets/80dea764-9492-446f-9952-6ca4d3a0cc3b" />
+</p>
+
+
+<br>
+
+
 
 | 값 | 설명 |
 |---|---|

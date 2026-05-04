@@ -132,15 +132,7 @@ prod     → moment-backend:v1.0.0
 
 ## 🔁 GitHub Actions → ArgoCD 배포 흐름
 
-```text
-1. 코드 변경 Push
-2. GitHub Actions 실행
-3. 테스트 및 Docker 이미지 빌드
-4. ECR 이미지 Push
-5. GitOps Repository image tag 변경
-6. ArgoCD가 변경 감지
-7. EKS에 변경사항 동기화
-```
+
 
 <p align="center">
   <img width="920" alt="결제과정단계" src="https://github.com/user-attachments/assets/9ca2b719-d5aa-451f-b85f-db6da9f39ab5" />
@@ -148,13 +140,7 @@ prod     → moment-backend:v1.0.0
 
 <br>
 
-| 단계 | 담당 |
-|---|---|
-| 빌드 / 테스트 | GitHub Actions |
-| 이미지 저장 | ECR |
-| 배포 상태 관리 | GitOps Repository |
-| 클러스터 동기화 | ArgoCD |
-| 서비스 실행 | EKS |
+
 
 ---
 

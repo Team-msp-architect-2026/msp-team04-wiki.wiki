@@ -19,7 +19,7 @@
 
 ---
 #### 🧩 3. Technical Design
-* ☁️ [인프라 설계](./인프라-설계)
+* ☁️ [인프라 설계](./Infra-Architected-Framework)
 * 🔁 [CI/CD 설계](./CICD-구축)
 * 🧾 [API 명세서](./API-Specification)
 * 📊 [데이터 모델 및 ERD](./ERD)

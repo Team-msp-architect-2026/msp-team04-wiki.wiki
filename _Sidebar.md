@@ -20,10 +20,10 @@
 ---
 #### 🧩 3. Technical Design
 * ☁️ [인프라 설계](./Infra‐Architected‐Framework)
-* 🔁 [CI/CD 설계](./CICD-구축)
+* 🔁 [CI/CD 설계](./CI CD)
 * 🧾 [API 명세서](./API-Specification)
 * 📊 [데이터 모델 및 ERD](./ERD)
-* 🗂️ [공공데이터 파이프라인 설계](./공공데이터-파이프라인)
+* 🗂️ [공공데이터 파이프라인 설계](./Public‐Data‐Pipeline)
 <!-- AI Section -->
 
 * 🤖 [LLM 아키텍처 설계](./LLM-Architecture)

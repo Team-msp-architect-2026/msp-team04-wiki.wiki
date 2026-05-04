@@ -20,7 +20,7 @@
 ---
 #### 🧩 3. Technical Design
 * ☁️ [인프라 설계](./Infra‐Architected‐Framework)
-* 🔁 [CI/CD 설계](./CI CD)
+* 🔁 [CI/CD 설계](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/CI-CD)
 * 🧾 [API 명세서](./API-Specification)
 * 📊 [데이터 모델 및 ERD](./ERD)
 * 🗂️ [공공데이터 파이프라인 설계](./Public‐Data‐Pipeline)

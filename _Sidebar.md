@@ -32,7 +32,7 @@
 
 <!-- End AI -->
 
-* 💳 [예약·결제 플로우 설계](./예약-결제-플로우)
+* 💳 [예약·결제 플로우 설계](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/Reservation-and-Payment-Flow)
 * 📈 [모니터링 및 로깅 설계](./Monitoring-Logging)
 * 🔒 [보안 정책](./보안-정책)
 * ⚡ [성능 및 확장 전략](./Performance-and-Scalability-Strategy)

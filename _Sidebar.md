@@ -146,7 +146,6 @@
 
 </details>
 
-<br>
 
 ---
 > **Project Goal:**

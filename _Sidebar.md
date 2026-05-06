@@ -78,6 +78,79 @@
 * 💰 [비용 관리](./비용-관리)
 
 ---
+---
+#### 🗓️ 7. Meeting Notes
+
+<details>
+<summary>🤝 팀 내부 회의</summary>
+
+<br>
+
+<details>
+<summary>🧾 2026년 4월</summary>
+
+* 📌 [4월 4주차 팀 회의록](./Team-Meeting-2026-04-W4)
+* 📌 [4월 5주차 팀 회의록](./Team-Meeting-2026-04-W5)
+
+</details>
+
+<details>
+<summary>🧾 2026년 5월</summary>
+
+* 📌 [5월 1주차 팀 회의록](./Team-Meeting-2026-05-W1)
+* 📌 [5월 2주차 팀 회의록](./Team-Meeting-2026-05-W2)
+* 📌 [5월 3주차 팀 회의록](./Team-Meeting-2026-05-W3)
+* 📌 [5월 4주차 팀 회의록](./Team-Meeting-2026-05-W4)
+* 📌 [5월 5주차 팀 회의록](./Team-Meeting-2026-05-W5)
+
+</details>
+
+<details>
+<summary>🧾 2026년 6월</summary>
+
+* 📌 [6월 1주차 팀 회의록](./Team-Meeting-2026-06-W1)
+* 📌 [6월 2주차 팀 회의록](./Team-Meeting-2026-06-W2)
+* 📌 [6월 3주차 팀 회의록](./Team-Meeting-2026-06-W3)
+* 📌 [6월 4주차 팀 회의록](./Team-Meeting-2026-06-W4)
+
+</details>
+
+</details>
+
+<br>
+
+<details>
+<summary>👨‍🏫 강사 피드백 미팅</summary>
+
+<br>
+
+<details>
+<summary>🧾 2026년 5월</summary>
+
+* 📌 [5월 2주차 강사 피드백](./Instructor-Feedback-2026-05-W2)
+* 📌 [5월 3주차 강사 피드백](./Instructor-Feedback-2026-05-W3)
+* 📌 [5월 4주차 강사 피드백](./Instructor-Feedback-2026-05-W4)
+* 📌 [5월 5주차 강사 피드백](./Instructor-Feedback-2026-05-W5)
+
+</details>
+
+<details>
+<summary>🧾 2026년 6월</summary>
+
+* 📌 [6월 1주차 강사 피드백](./Instructor-Feedback-2026-06-W1)
+* 📌 [6월 2주차 강사 피드백](./Instructor-Feedback-2026-06-W2)
+* 📌 [6월 3주차 강사 피드백](./Instructor-Feedback-2026-06-W3)
+* 📌 [6월 4주차 강사 피드백](./Instructor-Feedback-2026-06-W4)
+
+</details>
+
+</details>
+
+<br>
+
+* 📌 [회의 결정사항 모음](./Meeting-Decisions)
+
+---
 > **Project Goal:**
 > *Scalable Reservation System*
 > *& Personalized Recommendation Engine*

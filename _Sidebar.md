@@ -148,8 +148,6 @@
 
 <br>
 
-* 📌 [회의 결정사항 모음](./Meeting-Decisions)
-
 ---
 > **Project Goal:**
 > *Scalable Reservation System*

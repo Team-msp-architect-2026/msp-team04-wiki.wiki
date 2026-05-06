@@ -312,7 +312,6 @@ MoMent 앱의 주요 화면 흐름을 기준으로 화면설계서 v0.1을 작�
 
 - GitHub Organization 및 레포지토리 생성
 - 브랜치 전략, PR 규칙, 커밋 컨벤션 정의
-- 백엔드 Spring Boot 프로젝트 초기 세팅
 - 프론트엔드 React Native + Expo 프로젝트 초기 세팅
 - Terraform 프로젝트 초기 구조 세팅
 
@@ -376,6 +375,7 @@ MoMent 앱의 주요 화면 흐름을 기준으로 화면설계서 v0.1을 작�
 
 **초기 세팅**
 
+- 백엔드 Spring Boot 프로젝트 초기 세팅
 - Flyway 마이그레이션 초기 설정
 - Docker Compose 로컬 개발 환경 설정
 - GitHub Actions 기본 워크플로우 초안 작성

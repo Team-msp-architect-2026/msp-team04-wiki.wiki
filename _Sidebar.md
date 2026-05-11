@@ -96,7 +96,6 @@
 <details>
 <summary>🧾 2026년 5월</summary>
 
-* 📌 [5월 1주차 팀 회의록](./Team-Meeting-2026-05-W1)
 * 📌 [5월 2주차 팀 회의록](./Team-Meeting-2026-05-W2)
 * 📌 [5월 3주차 팀 회의록](./Team-Meeting-2026-05-W3)
 * 📌 [5월 4주차 팀 회의록](./Team-Meeting-2026-05-W4)

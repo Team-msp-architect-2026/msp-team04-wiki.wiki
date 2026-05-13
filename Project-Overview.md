@@ -92,7 +92,7 @@ EKS HPA로 모집 시즌 트래픽 급증 상황에서도 서비스 안정성을
 <br/>
 
 ### 📡 공공데이터 자동 수집
-NEIS, 어린이집, 복지로 등 전국 공공데이터를 Lambda + EventBridge로 자동 수집하고  
+NEIS, 어린이집, 복지로 등 서울 공공데이터를 Lambda + EventBridge로 자동 수집하고  
 Spring Batch를 통해 정제·적재하여 최신 정보를 유지합니다.
 
 ---

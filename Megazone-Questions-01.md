@@ -63,7 +63,6 @@ React Native 앱 + Spring Boot 백엔드 + AWS 인프라(EKS, RDS, Redis, S3)로
  
 > 프로젝트에서 EKS, RDS, ElastiCache, NAT Gateway 등 여러 리소스를 함께 운영할 예정인데,  
 > 실무에서 고객사 비용을 줄일 때 가장 효과가 컸던 최적화 방법이 무엇인지 궁금합니다.  
-> Savings Plans, Spot Instance, 리소스 스케줄링 중 어떤 방향을 우선 고려하시나요?
  
 
 

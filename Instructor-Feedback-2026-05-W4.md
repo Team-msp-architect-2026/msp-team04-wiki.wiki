@@ -174,7 +174,7 @@ AWS Summit과 메가존 멘토링을 통해 외부 인사이트를 얻고, MoMen
 ---
 
 <details>
-<summary><strong>👨‍🏫 2026년 5월 22일 강사 피드백 미팅 — </strong></summary>
+<summary><strong>👨‍🏫 2026년 5월 22일 강사 피드백 미팅 — 공공데이터 파이프라인 및 Terraform 인프라 진행 회고 </strong></summary>
 <br>
 
 📅 일시 | 2026년 5월 22일 (금)  

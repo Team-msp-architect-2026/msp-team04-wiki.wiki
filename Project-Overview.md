@@ -99,16 +99,22 @@ Spring Batch를 통해 정제·적재하여 최신 정보를 유지합니다.
 
 ## 🏗️ 인프라 구성 요약
 
-AWS 클라우드 인프라 위에서 동작합니다.
+AWS 클라우드 인프라 위에서 동작하며, **Network / Prod / Dev VPC를 분리**하고  
+Transit Gateway를 통해 VPC 간 연결을 구성했습니다.
 
 | 구성 요소 | 기술 | 역할 |
 |---|---|---|
-| 네트워크 | VPC 3계층 격리 | Public · Private App · Private Data 분리 |
-| 컨테이너 | EKS + HPA | 트래픽 폭증 시 자동 수평 확장 |
-| 데이터베이스 | RDS PostgreSQL Multi-AZ | 고가용성 데이터 저장 |
-| 캐시 | ElastiCache Redis Cluster | 분산 락, 빠른 조회 처리 |
-| 데이터 파이프라인 | Lambda + EventBridge + Spring Batch | 공공데이터 자동 수집 |
-| CDN / 보안 | CloudFront + WAF | 정적 자산 배포, 외부 직접 접근 차단 |
+| Edge 진입 경로 | Route 53, CloudFront, WAF, ACM | 사용자 요청을 도메인, CDN, 보안 필터링, HTTPS 인증 계층을 거쳐 ALB로 전달 |
+| 네트워크 | Network VPC, Prod VPC, Dev VPC, Transit Gateway | 운영 접근망과 서비스 환경을 분리하고 VPC 간 통신 경로 구성 |
+| 운영자 접근 | OpenVPN, IAM Role, MFA | 운영자가 VPN과 IAM 권한을 통해 내부 리소스에 안전하게 접근 |
+| 컨테이너 실행 | EKS, Managed NodeGroup, Auto Scaling Group | Backend API, AI Service, Batch Job Pod 실행 및 워크로드 확장 |
+| 트래픽 처리 | Application Load Balancer, Ingress | 외부 요청을 EKS 내부 애플리케이션 Pod로 라우팅 |
+| 데이터 계층 | RDS PostgreSQL, ElastiCache Redis, OpenSearch | 서비스 데이터 저장, 캐시/분산 락, 검색 및 AI 검색 기반 제공 |
+| 공공데이터 파이프라인 | EventBridge Scheduler, Lambda Collector, Public Data API, S3 Raw, SQS, Spring Batch | 공공데이터 수집, 원천 저장, 메시지 전달, 정제 및 적재 |
+| CI/CD & GitOps | GitHub Actions, Amazon ECR, Helm, ArgoCD | 이미지 빌드/푸시 후 GitOps 기반으로 EKS 배포 |
+| 모니터링 / 알림 | Prometheus, Grafana, CloudWatch Alarm, SNS, Lambda, Slack | 메트릭 수집, 대시보드 시각화, 장애 알림 전송 |
+| IaC | Terraform, GitHub Actions, S3 Remote State, DynamoDB State Lock | 인프라 코드 관리 및 Terraform State 충돌 방지 |
+
 
 > 📖 인프라 상세 설계 → [Infrastructure Design](./Infrastructure-Design)
 

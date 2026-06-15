@@ -30,7 +30,7 @@ MoMent 서비스는 Backend API, AI Service, Batch Worker처럼 성격이 다른
 
 ## 🎯 1. EKS 도입 배경
 
-### 1.1 왜 Kubernetes가 필요했는가
+### 왜 Kubernetes가 필요했는가
 
 MoMent는 단순한 단일 서버 애플리케이션이 아니라 여러 컴포넌트가 함께 동작하는 구조이다.
 
@@ -47,8 +47,9 @@ MoMent는 단순한 단일 서버 애플리케이션이 아니라 여러 컴포�
 
 따라서 단일 서버에 직접 프로세스를 올리는 방식보다, 컨테이너 단위로 격리하고 선언형 매니페스트로 배포하는 Kubernetes 구조가 더 적합하다고 판단하였다.
 
----
-### 1.2 왜 Amazon EKS인가
+<br>
+
+### 왜 Amazon EKS인가
 
 MoMent는 AWS 기반 인프라를 사용하고 있기 때문에 컨테이너 실행 환경도 AWS 관리형 서비스를 우선 검토하였다.
 
@@ -135,7 +136,7 @@ EKS Worker Node는 각 환경 VPC의 Private App Subnet에 배치하였다.
 
 ## 🌐 4. 네트워크 구성
 
-### 4.1 EKS 네트워크 배치 기준
+### EKS 네트워크 배치 기준
 
 EKS는 외부에 직접 노출하지 않고, Worker Node를 Private App Subnet에 배치하였다.
 
@@ -148,9 +149,9 @@ EKS는 외부에 직접 노출하지 않고, Worker Node를 Private App Subnet�
 | 외부 Outbound | Private App Subnet → TGW → Network VPC NAT Gateway → Internet |
 | 운영자 접근 | IAM/MFA + OpenVPN + TGW 경유 |
 
----
+<br>
 
-### 4.2 사용자 요청 흐름
+### 사용자 요청 흐름
 
 사용자 요청은 아래 흐름으로 EKS 내부 Backend API까지 전달된다.
 
@@ -165,9 +166,9 @@ EKS는 외부에 직접 노출하지 않고, Worker Node를 Private App Subnet�
 | 7 | Service → Backend Pod | Backend API Pod가 요청 처리 |
 | 8 | Backend Pod → Data Tier | RDS, Redis, OpenSearch 접근 |
 
----
+<br>
 
-### 4.3 EKS Outbound 흐름
+### EKS Outbound 흐름
 
 EKS Worker Node와 Pod는 Private App Subnet에 있으므로 직접 Internet Gateway로 나가지 않는다.
 
@@ -201,7 +202,7 @@ EKS는 Terraform 코드로 선언하여 생성하였다.
 
 ## 🧩 6. EKS 클러스터 구성
 
-### 6.1 기본 구성
+### 기본 구성
 
 | 항목 | Dev | Prod |
 |---|---|---|
@@ -213,9 +214,9 @@ EKS는 Terraform 코드로 선언하여 생성하였다.
 | 배포 방식 | Terraform + ArgoCD | Terraform + ArgoCD |
 | 워크로드 | Backend, AI, Batch, Monitoring, ArgoCD | Backend, AI, Batch, Monitoring, ArgoCD |
 
----
+<br>
 
-### 6.2 Managed NodeGroup 구성
+### Managed NodeGroup 구성
 
 EKS Worker Node는 Managed NodeGroup으로 구성하였다.
 
@@ -255,7 +256,7 @@ EKS 클러스터에는 Kubernetes 기본 동작에 필요한 Add-on을 구성하
 
 ## 🪪 8. OIDC Provider와 IRSA 구성
 
-### 8.1 IRSA 도입 이유
+### IRSA 도입 이유
 
 Kubernetes Pod가 AWS 리소스에 접근해야 하는 경우가 있다.
 
@@ -265,9 +266,9 @@ Kubernetes Pod가 AWS 리소스에 접근해야 하는 경우가 있다.
 
 따라서 MoMent는 ServiceAccount별로 IAM Role을 분리하는 IRSA 구조를 적용하였다.
 
----
+<br>
 
-### 8.2 IRSA 적용 대상
+### IRSA 적용 대상
 
 | ServiceAccount | Namespace | 주요 권한 | 설명 |
 |---|---|---|---|
@@ -277,9 +278,9 @@ Kubernetes Pod가 AWS 리소스에 접근해야 하는 경우가 있다.
 | external-secrets | external-secrets | Secrets Manager 조회 권한 | AWS Secret을 Kubernetes Secret으로 동기화 |
 | aws-load-balancer-controller | kube-system | ALB, TargetGroup, Listener 관리 권한 | Ingress 기반 ALB 생성 및 관리 |
 
----
+<br>
 
-### 8.3 IRSA 구성 원칙
+### IRSA 구성 원칙
 
 | 원칙 | 설명 |
 |---|---|
@@ -322,9 +323,9 @@ MoMent의 EKS 배포는 GitOps 방식으로 운영한다.
 
 GitHub Actions는 이미지를 빌드하고 ECR에 Push하며, ArgoCD는 GitOps Repository의 Kubernetes 매니페스트와 Helm Values를 기준으로 클러스터 상태를 동기화한다.
 
----
+<br>
 
-### 10.1 배포 흐름
+### 배포 흐름
 
 | 단계 | 구성 요소 | 설명 |
 |---|---|---|
@@ -336,9 +337,9 @@ GitHub Actions는 이미지를 빌드하고 ECR에 Push하며, ArgoCD는 GitOps 
 | 6 | EKS | Deployment RollingUpdate 수행 |
 | 7 | Prometheus/Grafana | 배포 후 Pod 상태와 메트릭 확인 |
 
----
+<br>
 
-### 10.2 ArgoCD Application 구성
+### ArgoCD Application 구성
 
 Dev와 Prod는 각각 GitOps Application을 분리하여 운영한다.
 
@@ -377,9 +378,9 @@ Backend API는 Public ALB를 통해 외부 요청을 받고, ALB는 Target Group
 | Target Group | ALB가 전달할 Kubernetes 대상 관리 |
 | Backend Pod | 실제 API 요청 처리 |
 
----
+<br>
 
-### 11.1 Ingress Health Check
+### Ingress Health Check
 
 ALB Health Check는 Backend API의 Health Endpoint를 기준으로 구성하였다.
 
@@ -425,9 +426,9 @@ EKS 내부 운영 상태는 Prometheus와 Grafana를 통해 관측한다.
 | ServiceMonitor | Backend API, AI Service 메트릭 수집 대상 정의 |
 | PrometheusRule | 장애 감지 조건 정의 |
 
----
+<br>
 
-### 13.1 수집 대상
+### 수집 대상
 
 | 대상 | 수집 방식 | 설명 |
 |---|---|---|

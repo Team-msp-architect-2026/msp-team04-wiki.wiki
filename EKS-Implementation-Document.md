@@ -101,6 +101,14 @@ ECS는 빠르고 단순하게 컨테이너를 실행하기에는 좋은 선택�
 
 ## 🏗️ 2. EKS 최종 구축 범위
 
+<div align="center">
+
+<a href="https://github.com/user-attachments/assets/6ef486c5-a6d0-4b49-abae-3c14a35abf57">
+  <img width="840" alt="v4" src="https://github.com/user-attachments/assets/6ef486c5-a6d0-4b49-abae-3c14a35abf57" />
+</a>
+
+</div>
+
 MoMent EKS는 Dev와 Prod 환경에 각각 구성하였다.
 
 | 환경 | 클러스터명 | 주요 목적 |

@@ -418,7 +418,14 @@ V2는 V1보다 현실적이었지만, App VPC와 Data VPC를 환경마다 분리
 > 🧪 3차 설계안  
 > 🌐 Network VPC + Prod VPC + Dev VPC 기반 환경 단위 통합 구조
 
-<img width="2967" height="3070" alt="v3" src="https://github.com/user-attachments/assets/41860b09-5746-4a70-9c9f-0eaca3222c72" />
+<div align="center">
+
+<a href="https://github.com/user-attachments/assets/41860b09-5746-4a70-9c9f-0eaca3222c72">
+  <img width="840" alt="v3" src="https://github.com/user-attachments/assets/41860b09-5746-4a70-9c9f-0eaca3222c72" />
+</a>
+
+</div>
+
 
 ---
 
@@ -570,7 +577,13 @@ V3는 실제 구현 가능한 구조에 가까웠다.
 > 🌐 단일 AWS 계정 내 Network / Prod / Dev 3 VPC 기반 Hub-Spoke 구조  
 > 🧩 Terraform, EKS, GitOps, Monitoring, External Secrets, Data Pipeline 구현 기준 최종 구조
 
-<img width="2967" height="3390" alt="v4" src="https://github.com/user-attachments/assets/6ef486c5-a6d0-4b49-abae-3c14a35abf57" />
+<div align="center">
+
+<a href="https://github.com/user-attachments/assets/6ef486c5-a6d0-4b49-abae-3c14a35abf57">
+  <img width="840" alt="v4" src="https://github.com/user-attachments/assets/6ef486c5-a6d0-4b49-abae-3c14a35abf57" />
+</a>
+
+</div>
 
 ---
 

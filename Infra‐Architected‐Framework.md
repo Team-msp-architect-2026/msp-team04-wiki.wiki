@@ -268,13 +268,17 @@ V1은 설계적으로는 강한 구조였지만, 실제 구현과 검증 관점�
 
 <br>
 
-## 🧱 2. V2 Architecture
 
 > 🧪 2차 설계안  
 > 🌐 단일 AWS Cloud 내 Network VPC와 환경별 App/Data VPC 분리 구조
 
-<img width="3543" height="2231" alt="v2" src="https://github.com/user-attachments/assets/97873c53-dfa6-4ca1-8464-ffa011f0750f" />
+<div align="center">
 
+<a href="https://github.com/user-attachments/assets/97873c53-dfa6-4ca1-8464-ffa011f0750f">
+  <img width="840" alt="v2" src="https://github.com/user-attachments/assets/97873c53-dfa6-4ca1-8464-ffa011f0750f" />
+</a>
+
+</div>
 
 
 ---

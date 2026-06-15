@@ -42,7 +42,7 @@
 * 🖥️ 인프라 구축
   - [EKS 클러스터 구축](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/EKS-Implementation-Document)
   - [Terraform IaC 구성](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/Terraform-Infrastructure-as-Code-(IaC))
-  - [ArgoCD GitOps 구성](./ArgoCD-구성)
+  - [ArgoCD GitOps 구성](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/ArgoCD-GitOps-Implementation)
 
 * 🔁 CI/CD
   - [GitHub Actions CI/CD 구축](./CICD-구축)

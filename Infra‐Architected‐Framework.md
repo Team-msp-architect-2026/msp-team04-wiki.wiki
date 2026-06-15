@@ -30,7 +30,6 @@ MoMent 인프라는 프로젝트 진행 중 총 4번의 아키텍처 설계 변�
 - Private Data Subnet
 - TGW Subnet
 
-<br>
 
 ### 🔁 0.1 버전별 변경 요약
 
@@ -41,7 +40,6 @@ MoMent 인프라는 프로젝트 진행 중 총 4번의 아키텍처 설계 변�
 | V3 | Network VPC + Prod VPC + Dev VPC 구조 | 환경 단위로 VPC를 통합하여 운영성 개선 | 실제 Terraform/GitOps/EKS 운영 기준에 더 가까운 구조 필요 |
 | V4 | Network / Prod / Dev 3 VPC + TGW + Central NAT + EKS GitOps | 실제 구현, 검증 가능한 최종 구조 | 비용, 운영성, 보안, 배포, 관측성, 장애 대응 기준을 균형 있게 반영 |
 
-<br>
 
 ### 📌 0.2 V1 → V4 핵심 변화
 

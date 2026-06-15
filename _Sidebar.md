@@ -1,4 +1,3 @@
-
 ### [[🧸 MoMent Wiki|Home]]
 
 ---
@@ -42,7 +41,9 @@
 * 🖥️ 인프라 구축
   - [EKS 클러스터 구축](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/EKS-Implementation-Document)
   - [Terraform IaC 구성](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/Terraform-Infrastructure-as-Code-(IaC))
-  - [ArgoCD GitOps 구성](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/ArgoCD-GitOps-Implementation)
+  - [ArgoCD GitOps 구현](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/ArgoCD-GitOps-Implementation)
+  - [Secret / External Secrets / IRSA 구현](./Secret-External-Secrets-IRSA-Implementation)
+  - [ALB Ingress / Domain 연동 구현](./ALB-Ingress-Domain-Implementation)
 
 * 🔁 CI/CD
   - [GitHub Actions CI/CD 구축](./CICD-구축)
@@ -58,15 +59,21 @@
   - [Backend 구현](./Backend-구현)
   - [Frontend 구현](./Frontend-구현)
 
-* 📊 운영
-  - [Monitoring 구축](./Monitoring-구축)
+* 🗂️ 데이터 파이프라인 구현
   - [공공데이터 배치 파이프라인 구축](./배치-파이프라인-구축)
+
+* 📊 운영 구현
+  - [Monitoring 구축](./Monitoring-구축)
+  - [Alert / Slack 알림 구현](./Alert-Slack-Notification-Implementation)
+  - [Data Tier Backup / Restore 구현](./Data-Tier-Backup-Restore-Implementation)
+
 ---
 #### 🧪 5. Validation & Improvement
 * 🦗 [부하 테스트 (Locust)](./부하-테스트)
 * 📈 [HPA 오토스케일 검증](./HPA-검증)
 * 🔴 [Redis 분산 락 검증](./Redis-검증)
 * 🤖 [LLM 응답 품질 검증](./LLM-평가)
+* 🚨 [장애 주입 / 복구 및 RTO·RPO 검증](./Failure-Injection-Recovery-RTO-RPO-Validation)
 * 🔨 [트러블슈팅](./트러블슈팅)
 * 🔮 [향후 개선 계획](./향후-개선-계획)
 

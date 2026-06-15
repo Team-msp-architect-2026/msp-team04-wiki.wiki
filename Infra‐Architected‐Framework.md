@@ -106,7 +106,6 @@ MoMent 인프라는 프로젝트 진행 중 총 4번의 아키텍처 설계 변�
 
 <br>
 
-## 🏛️ 1. V1 Architecture
 
 > 🧪 초기 설계안  
 > 🔐 Multi Account와 Ingress/App/Data VPC 분리를 기반으로 한 강한 격리 중심 구조
@@ -413,7 +412,6 @@ V2는 V1보다 현실적이었지만, App VPC와 Data VPC를 환경마다 분리
 
 <br>
 
-## 🌉 3. V3 Architecture
 
 > 🧪 3차 설계안  
 > 🌐 Network VPC + Prod VPC + Dev VPC 기반 환경 단위 통합 구조
@@ -571,7 +569,6 @@ V3는 실제 구현 가능한 구조에 가까웠다.
 
 <br>
 
-## ✅ 4. V4 Architecture Final
 
 > 🏁 최종 설계안  
 > 🌐 단일 AWS 계정 내 Network / Prod / Dev 3 VPC 기반 Hub-Spoke 구조  

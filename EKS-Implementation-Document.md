@@ -147,7 +147,7 @@ EKS는 외부에 직접 노출하지 않고, Worker Node를 Private App Subnet�
 | 외부 Outbound | Private App Subnet → TGW → Network VPC NAT Gateway → Internet |
 | 운영자 접근 | IAM/MFA + OpenVPN + TGW 경유 |
 
-<br>
+
 
 ### 사용자 요청 흐름
 
@@ -164,7 +164,7 @@ EKS는 외부에 직접 노출하지 않고, Worker Node를 Private App Subnet�
 | 7 | Service → Backend Pod | Backend API Pod가 요청 처리 |
 | 8 | Backend Pod → Data Tier | RDS, Redis, OpenSearch 접근 |
 
-<br>
+
 
 ### EKS Outbound 흐름
 
@@ -212,7 +212,7 @@ EKS는 Terraform 코드로 선언하여 생성하였다.
 | 배포 방식 | Terraform + ArgoCD | Terraform + ArgoCD |
 | 워크로드 | Backend, AI, Batch, Monitoring, ArgoCD | Backend, AI, Batch, Monitoring, ArgoCD |
 
-<br>
+
 
 ### Managed NodeGroup 구성
 
@@ -264,7 +264,7 @@ Kubernetes Pod가 AWS 리소스에 접근해야 하는 경우가 있다.
 
 따라서 MoMent는 ServiceAccount별로 IAM Role을 분리하는 IRSA 구조를 적용하였다.
 
-<br>
+
 
 ### IRSA 적용 대상
 
@@ -276,7 +276,7 @@ Kubernetes Pod가 AWS 리소스에 접근해야 하는 경우가 있다.
 | external-secrets | external-secrets | Secrets Manager 조회 권한 | AWS Secret을 Kubernetes Secret으로 동기화 |
 | aws-load-balancer-controller | kube-system | ALB, TargetGroup, Listener 관리 권한 | Ingress 기반 ALB 생성 및 관리 |
 
-<br>
+
 
 ### IRSA 구성 원칙
 
@@ -321,7 +321,7 @@ MoMent의 EKS 배포는 GitOps 방식으로 운영한다.
 
 GitHub Actions는 이미지를 빌드하고 ECR에 Push하며, ArgoCD는 GitOps Repository의 Kubernetes 매니페스트와 Helm Values를 기준으로 클러스터 상태를 동기화한다.
 
-<br>
+
 
 ### 배포 흐름
 
@@ -335,7 +335,7 @@ GitHub Actions는 이미지를 빌드하고 ECR에 Push하며, ArgoCD는 GitOps 
 | 6 | EKS | Deployment RollingUpdate 수행 |
 | 7 | Prometheus/Grafana | 배포 후 Pod 상태와 메트릭 확인 |
 
-<br>
+
 
 ### ArgoCD Application 구성
 
@@ -376,7 +376,7 @@ Backend API는 Public ALB를 통해 외부 요청을 받고, ALB는 Target Group
 | Target Group | ALB가 전달할 Kubernetes 대상 관리 |
 | Backend Pod | 실제 API 요청 처리 |
 
-<br>
+
 
 ### Ingress Health Check
 
@@ -424,7 +424,7 @@ EKS 내부 운영 상태는 Prometheus와 Grafana를 통해 관측한다.
 | ServiceMonitor | Backend API, AI Service 메트릭 수집 대상 정의 |
 | PrometheusRule | 장애 감지 조건 정의 |
 
-<br>
+
 
 ### 수집 대상
 

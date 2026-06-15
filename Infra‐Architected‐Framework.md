@@ -111,8 +111,14 @@ MoMent 인프라는 프로젝트 진행 중 총 4번의 아키텍처 설계 변�
 > 🧪 초기 설계안  
 > 🔐 Multi Account와 Ingress/App/Data VPC 분리를 기반으로 한 강한 격리 중심 구조
 
-<img width="2702" height="2761" alt="v1" src="https://github.com/user-attachments/assets/2f32513d-489a-4480-b287-d0c39849ac5d" />
 
+<div align="center">
+
+<a href="https://github.com/user-attachments/assets/2f32513d-489a-4480-b287-d0c39849ac5d">
+  <img width="840" alt="v1" src="https://github.com/user-attachments/assets/2f32513d-489a-4480-b287-d0c39849ac5d" />
+</a>
+
+</div>
 
 
 ---

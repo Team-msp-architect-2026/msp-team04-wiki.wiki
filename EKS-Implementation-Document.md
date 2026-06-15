@@ -30,7 +30,7 @@ MoMent 서비스는 Backend API, AI Service, Batch Worker처럼 성격이 다른
 
 ## 🎯 1. EKS 도입 배경
 
-### 왜 Kubernetes가 필요했는가
+### ✅ 왜 Kubernetes가 필요했는가
 
 MoMent는 단순한 단일 서버 애플리케이션이 아니라 여러 컴포넌트가 함께 동작하는 구조이다.
 
@@ -48,7 +48,7 @@ MoMent는 단순한 단일 서버 애플리케이션이 아니라 여러 컴포�
 따라서 단일 서버에 직접 프로세스를 올리는 방식보다, 컨테이너 단위로 격리하고 선언형 매니페스트로 배포하는 Kubernetes 구조가 더 적합하다고 판단하였다.
 
 
-### 왜 Amazon EKS인가
+### ✅ 왜 Amazon EKS인가
 
 MoMent는 AWS 기반 인프라를 사용하고 있기 때문에 컨테이너 실행 환경도 AWS 관리형 서비스를 우선 검토하였다.
 

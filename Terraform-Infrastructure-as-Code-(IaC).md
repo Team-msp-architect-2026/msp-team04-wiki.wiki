@@ -12,7 +12,7 @@
 이 문서는 MoMent 인프라를 Terraform IaC로 어떻게 구성했는지 정리한 이행 문서이다.
 
 인프라 설계 문서가 전체 AWS 아키텍처와 네트워크 흐름을 설명한다면,  
-이 문서는 실제 인프라 코드가 어떤 구조로 작성되어 있는지에 초점을 둔다.
+이 문서는 실제 Terraform 코드가 어떤 구조로 작성되어 있고, 각 디렉터리와 모듈이 어떤 역할을 담당하는지 설명한다.
 
 즉, 이 문서에서는 다음 내용을 중심으로 다룬다.
 
@@ -26,13 +26,13 @@
 | 변수 관리 | variables.tf, terraform.tfvars, terraform.tfvars.example의 역할 |
 | Output 관리 | 모듈 간 연결과 운영 검증에 필요한 output 구조 |
 | State 관리 | S3 Backend와 DynamoDB Lock 기반 상태 관리 |
-| 코드 운영 기준 | plan, apply, moved block, enable flag 사용 기준 |
+| 코드 운영 기준 | plan, apply, moved block 사용 기준 |
 
 ---
 
 ## 🧩 2. Terraform IaC 도입 배경
 
-MoMent 인프라는 단순히 EC2 서버 한 대를 생성하는 구조가 아니다.
+MoMent 인프라는 단순히 서버 한 대를 생성하는 구조가 아니다.
 
 서비스 운영을 위해 Network, Application, Data, Security, Observability, Data Pipeline 영역의 여러 AWS 리소스가 함께 구성된다.
 
@@ -47,27 +47,28 @@ MoMent 인프라는 단순히 EC2 서버 한 대를 생성하는 구조가 아�
 | Observability | CloudWatch Alarm, SNS, Slack Notifier Lambda |
 | Shared | ECR, 공통 Secret, 공통 관리 리소스 |
 
-이러한 리소스를 AWS Console에서 직접 생성하면 초기에는 빠르게 보일 수 있다.
+이러한 리소스를 AWS Console에서 직접 생성하면 초기 구축은 가능하지만,  
+프로젝트 규모가 커질수록 구성 누락, 환경 불일치, 변경 추적 어려움이 발생할 수 있다.
 
-하지만 Dev와 Prod를 분리하고, 리소스를 반복적으로 올리고 내리며, 장애 대응과 운영 검증까지 진행해야 하는 프로젝트에서는 수동 구축 방식만으로는 한계가 크다.
+따라서 MoMent는 인프라를 코드로 정의하고, Git을 통해 변경 이력을 관리하며, 동일한 구조를 재현할 수 있도록 Terraform 기반 IaC 구조를 적용하였다.
 
 ---
 
-### ⚠️ 2.1 수동 구축의 한계
+## ⚠️ 2.1 수동 구축의 한계
 
 | 문제 | 설명 |
 |---|---|
 | 설정 누락 가능성 | Subnet, Route Table, Security Group, IAM Policy 등 세부 설정이 빠질 수 있음 |
 | 환경 불일치 | Dev와 Prod가 같은 구조처럼 보여도 실제 설정이 달라질 수 있음 |
 | 변경 추적 어려움 | 누가, 언제, 어떤 인프라 설정을 바꿨는지 Git 기준으로 확인하기 어려움 |
-| 재현성 부족 | 리소스를 삭제 후 다시 만들 때 동일한 구조를 보장하기 어려움 |
+| 재현성 부족 | 동일한 인프라 구성을 다시 만들 때 수동 작업에 의존하게 됨 |
 | 장애 대응 어려움 | 장애 발생 시 현재 리소스 구성이 의도한 구성인지 비교하기 어려움 |
-| 비용 관리 어려움 | Dev, Prod 리소스를 선택적으로 생성하거나 제거하기 어려움 |
+| 협업 어려움 | 인프라 변경 사항을 Pull Request 기준으로 리뷰하기 어려움 |
 
-MoMent 프로젝트에서는 Dev 환경을 비용 절감을 위해 내렸다가 다시 올리는 상황이 있었고,  
-Prod 환경도 최종 검증과 발표 시점에 맞춰 필요한 리소스를 활성화해야 했다.
+MoMent는 Dev, Prod, Network, Shared 영역을 나누어 관리하고,  
+EKS, RDS, Redis, OpenSearch, IAM, Secret, Monitoring 리소스가 서로 연결되는 구조이다.
 
-따라서 인프라를 코드로 정의하고, Git으로 변경 이력을 관리하며, 동일한 구조를 재현할 수 있는 IaC 방식이 필요했다.
+따라서 수동 구축보다 코드 기반으로 명확하게 관리되는 IaC 방식이 필요했다.
 
 ---
 
@@ -90,9 +91,6 @@ Terraform은 AWS 리소스를 선언형 코드로 작성하고, 현재 상태와
 | 환경 분리 | Dev, Prod 불일치 가능 | 환경별 코드와 변수로 분리 가능 |
 | 장애 복구 | 수동 복구 필요 | 코드 기준으로 복구 가능 |
 
-MoMent는 Dev, Prod, Network, Shared 영역을 나누어 관리해야 했기 때문에  
-수동 구축보다 Terraform 기반 코드 관리가 더 적합했다.
-
 ---
 
 ### ✅ 3.2 CloudFormation이 아닌 이유
@@ -107,7 +105,7 @@ CloudFormation은 AWS 공식 IaC 서비스라는 장점이 있다.
 | 모듈화 | VPC, EKS, RDS, Redis 등 리소스를 module 단위로 분리하기 좋음 |
 | 변경 검증 | terraform plan을 통해 생성, 수정, 삭제 대상을 사전에 확인 가능 |
 | 환경 분리 | dev, prod, network, shared를 Root Module로 나누기 쉬움 |
-| 실무 활용성 | 다양한 클라우드 인프라 실무에서 널리 사용됨 |
+| 실무 활용성 | 클라우드 인프라 실무에서 널리 사용되는 방식 |
 | 협업 구조 | Git 기반 PR 리뷰와 잘 맞음 |
 
 CloudFormation은 AWS에 강하게 통합되어 있지만,  
@@ -150,19 +148,12 @@ MoMent Terraform 코드는 크게 두 영역으로 나뉜다.
 | terraform/environments/prod | Prod 환경 인프라 정의 |
 | terraform/environments/network | 공통 네트워크 허브 인프라 정의 |
 | terraform/environments/shared | ECR 등 공통 리소스 정의 |
-| terraform/modules/vpc | VPC, Subnet, Route Table 등 네트워크 기본 모듈 |
-| terraform/modules/tgw | Transit Gateway 구성 모듈 |
-| terraform/modules/eks | EKS Cluster 구성 모듈 |
-| terraform/modules/nodegroup | EKS Managed NodeGroup 구성 모듈 |
-| terraform/modules/rds | RDS PostgreSQL 구성 모듈 |
-| terraform/modules/redis | ElastiCache Redis 구성 모듈 |
-| terraform/modules/opensearch | OpenSearch 구성 모듈 |
-| terraform/modules/data-pipeline | 공공데이터 수집 파이프라인 구성 모듈 |
-| terraform/modules/workload-irsa | Backend, AI, Batch 워크로드용 IRSA 모듈 |
-| terraform/modules/external-secrets-irsa | External Secrets Operator용 IRSA 모듈 |
-| terraform/modules/edge | Route53, ACM, CloudFront, WAF 등 Edge 구성 모듈 |
-| terraform/modules/openvpn | 운영자 접근용 OpenVPN 구성 모듈 |
-| terraform/modules/alerting-slack-notifier | CloudWatch Alarm Slack 알림 Lambda 모듈 |
+| terraform/modules | Environment에서 호출하는 공통 모듈 모음 |
+
+MoMent Terraform 구조의 핵심은 Environment와 Module을 분리한 것이다.
+
+Environment는 실제 환경별 조립을 담당하고,  
+Module은 VPC, EKS, RDS 같은 리소스 묶음을 생성하는 역할을 담당한다.
 
 ---
 
@@ -170,17 +161,17 @@ MoMent Terraform 코드는 크게 두 영역으로 나뉜다.
 
 Environment는 실제 Terraform 명령을 실행하는 Root Module이다.
 
-MoMent에서는 환경별 책임과 apply 범위를 분리하기 위해 dev, prod, network, shared를 별도로 구성하였다.
+MoMent에서는 환경별 책임과 적용 범위를 분리하기 위해 dev, prod, network, shared를 별도로 구성하였다.
 
 | Environment | 역할 |
 |---|---|
 | dev | 개발 및 검증용 AWS 리소스 구성 |
-| prod | 운영 기준 검증 및 최종 시연용 AWS 리소스 구성 |
+| prod | 운영 기준 AWS 리소스 구성 |
 | network | Dev와 Prod가 공통으로 사용하는 네트워크 허브 구성 |
 | shared | 특정 환경 하나에 종속되지 않는 공통 리소스 구성 |
 
 이렇게 나눈 이유는 하나의 Terraform 코드에서 모든 리소스를 한 번에 관리하면  
-Dev 변경이 Prod에 영향을 줄 수 있고, Network 변경과 Application 변경이 섞일 수 있기 때문이다.
+Network 변경, Application 변경, Data Tier 변경이 한 흐름에 섞일 수 있기 때문이다.
 
 Environment를 분리하면 변경 범위가 명확해지고, plan 결과를 환경 단위로 확인할 수 있다.
 
@@ -188,7 +179,7 @@ Environment를 분리하면 변경 범위가 명확해지고, plan 결과를 환
 
 ### 🧪 5.1 dev Environment
 
-dev Environment는 개발, 기능 검증, Smoke Test, GitOps 검증을 위한 리소스를 관리한다.
+dev Environment는 개발과 검증을 위한 리소스를 관리한다.
 
 | 구성 | 설명 |
 |---|---|
@@ -200,30 +191,29 @@ dev Environment는 개발, 기능 검증, Smoke Test, GitOps 검증을 위한 �
 | Dev OpenSearch | 검색 기능 검증 |
 | Dev IRSA | Pod별 AWS 권한 분리 |
 | Dev External Secrets | Secrets Manager 기반 Secret 전달 검증 |
-| Dev Monitoring 연계 | 개발 환경 관측성 및 HPA 검증 기반 구성 |
 
-Dev는 운영 수준의 고가용성보다 비용 최적화와 기능 검증에 초점을 둔다.
+Dev 환경도 Prod와 동일한 기본 계층 구조를 가지도록 구성하여,  
+개발 단계에서 인프라 구조 정합성을 함께 검증할 수 있게 하였다.
 
 ---
 
 ### 🏁 5.2 prod Environment
 
-prod Environment는 운영 기준 검증과 최종 발표 시연을 위한 리소스를 관리한다.
+prod Environment는 운영 기준 리소스를 관리한다.
 
 | 구성 | 설명 |
 |---|---|
 | Prod VPC | 운영 환경 네트워크 구성 |
 | Prod EKS | 운영 워크로드 실행 환경 |
 | Prod NodeGroup | Core, Ops 등 역할 기반 노드 구성 |
-| Prod RDS | Multi-AZ, Backup, Final Snapshot 기준 구성 |
-| Prod Redis | Replication Group, Multi-AZ, Auto Failover 기준 구성 |
-| Prod OpenSearch | 운영 검색 서비스 기준 구성 |
+| Prod RDS | 운영 데이터 저장소 구성 |
+| Prod Redis | 운영 캐시 및 락 처리 구성 |
+| Prod OpenSearch | 운영 검색 서비스 구성 |
 | Prod IRSA | 운영 Pod별 AWS 권한 분리 |
 | Prod Edge | Route53, ACM, CloudFront, WAF 등 외부 진입 계층 구성 |
 | Prod Alerting | CloudWatch Alarm, SNS, Slack 알림 연계 구성 |
 
-Prod는 Dev와 기본 구조를 공유하되,  
-안정성, 장애 대응, 데이터 보호 기준을 더 강하게 반영한다.
+Prod는 실제 운영 기준에 맞춰 데이터 계층, 애플리케이션 계층, 보안 계층, 관측성 계층을 함께 구성한다.
 
 ---
 
@@ -236,7 +226,7 @@ network Environment는 Dev와 Prod가 공통으로 사용하는 네트워크 허
 | Network VPC | 공통 네트워크 허브 |
 | Public Subnet | NAT Gateway, OpenVPN 배치 |
 | TGW Subnet | Transit Gateway Attachment 배치 |
-| NAT Gateway | Dev, Prod Private Subnet의 Outbound 경로 |
+| NAT Gateway | Private Subnet의 외부 통신 경로 |
 | Transit Gateway | Network, Dev, Prod VPC 연결 |
 | OpenVPN | 운영자 내부 접근 경로 |
 
@@ -265,7 +255,7 @@ Shared는 Dev와 Prod에서 함께 참조할 수 있는 리소스를 별도로 �
 Module은 반복되는 AWS 리소스 구성을 재사용하기 위해 만든 Child Module이다.
 
 MoMent에서는 Environment에 모든 리소스를 직접 작성하지 않고,  
-역할별 module을 호출하여 인프라를 조립하는 구조로 구성하였다.
+역할별 Module을 호출하여 인프라를 조립하는 구조로 구성하였다.
 
 | Module | 역할 |
 |---|---|
@@ -325,7 +315,7 @@ MoMent에서는 AWS 리소스의 책임과 변경 단위를 기준으로 Module�
 
 예를 들어 EKS Cluster와 NodeGroup은 서로 관련되어 있지만 변경 주기가 다르다.
 
-Cluster 자체는 자주 바뀌지 않지만, NodeGroup의 인스턴스 타입, 노드 수, taint, label은 비용과 워크로드에 따라 조정될 수 있다.
+Cluster 자체는 자주 바뀌지 않지만, NodeGroup의 인스턴스 타입, 노드 수, taint, label은 워크로드 성격에 따라 조정될 수 있다.
 
 따라서 EKS Cluster와 NodeGroup을 분리하여 관리하였다.
 
@@ -381,7 +371,6 @@ MoMent에서는 환경별 차이를 코드에 직접 고정하지 않고 변수�
 | environment | dev, prod, network 등 환경 구분 |
 | vpc_cidr | VPC CIDR 정의 |
 | subnet_cidrs | Subnet CIDR 정의 |
-| enable_* | 특정 리소스 생성 여부 제어 |
 | instance_type | EC2 또는 NodeGroup 인스턴스 타입 |
 | min_size, max_size, desired_size | NodeGroup 크기 설정 |
 | deletion_protection | RDS 등 주요 리소스 삭제 보호 |
@@ -397,16 +386,16 @@ MoMent에서는 환경별 차이를 코드에 직접 고정하지 않고 변수�
 
 terraform.tfvars는 실제 환경에 적용되는 변수 값을 담는다.
 
-같은 module을 사용하더라도 dev와 prod는 tfvars 값이 다르다.
+같은 Module을 사용하더라도 dev와 prod는 tfvars 값이 다르다.
 
 | 항목 | Dev | Prod |
 |---|---|---|
 | environment | dev | prod |
 | VPC CIDR | Dev CIDR | Prod CIDR |
-| EKS Node 수 | 최소 구성 중심 | 운영 기준 구성 |
-| RDS 설정 | 개발 기준 | Multi-AZ, Backup 기준 |
-| Redis 설정 | 단일 또는 최소 구성 | Replication, Failover 기준 |
-| enable flag | 비용 최적화 중심 | 운영 검증 기준 |
+| EKS Node 구성 | 개발 검증 기준 | 운영 워크로드 기준 |
+| RDS 설정 | 개발 데이터 저장소 기준 | 운영 데이터 저장소 기준 |
+| Redis 설정 | 개발 캐시 기준 | 운영 캐시 기준 |
+| OpenSearch 설정 | 개발 검색 기준 | 운영 검색 기준 |
 
 tfvars는 환경별 실제 인프라 차이를 관리하는 핵심 파일이다.
 
@@ -451,34 +440,7 @@ outputs.tf는 모듈 간 연결과 운영 검증에 필요한 값을 확인하�
 
 ---
 
-## 🧠 10. enable flag 구조
-
-MoMent Terraform 코드에서는 일부 리소스를 항상 생성하지 않고,  
-enable flag를 통해 생성 여부를 제어한다.
-
-이 구조는 비용 최적화와 환경별 리소스 제어를 위해 사용된다.
-
-| Flag 유형 | 목적 |
-|---|---|
-| enable_dev_* | Dev 리소스 생성 여부 제어 |
-| enable_prod_* | Prod 리소스 생성 여부 제어 |
-| enable_*_vpc | 환경별 VPC 생성 여부 제어 |
-| enable_*_eks | 환경별 EKS 생성 여부 제어 |
-| enable_*_rds | 환경별 RDS 생성 여부 제어 |
-| enable_*_redis | 환경별 Redis 생성 여부 제어 |
-| enable_*_opensearch | 환경별 OpenSearch 생성 여부 제어 |
-| enable_*_edge | Edge 계층 생성 여부 제어 |
-
-MoMent는 비용 절감과 검증 일정에 따라 Dev와 Prod 리소스를 올리고 내리는 상황이 있었다.
-
-따라서 enable flag를 통해 필요한 리소스만 선택적으로 생성할 수 있게 구성하였다.
-
-다만 enable flag를 잘못 변경하면 대규모 destroy plan이 발생할 수 있으므로  
-항상 terraform plan 결과를 먼저 확인해야 한다.
-
----
-
-## 🔐 11. IAM / IRSA 코드 구조
+## 🔐 10. IAM / IRSA 코드 구조
 
 IAM과 IRSA는 Terraform 코드에서 중요한 보안 영역이다.
 
@@ -507,11 +469,11 @@ IRSA 대상은 다음과 같이 나뉜다.
 
 ---
 
-## 🗄️ 12. Data Tier Module 구조
+## 🗄️ 11. Data Tier Module 구조
 
 Data Tier는 RDS, Redis, OpenSearch로 나뉜다.
 
-각 리소스는 장애 영향도와 변경 위험도가 크기 때문에 별도 module로 분리되어 있다.
+각 리소스는 장애 영향도와 변경 위험도가 크기 때문에 별도 Module로 분리되어 있다.
 
 | Module | 관리 리소스 | 분리 이유 |
 |---|---|---|
@@ -521,12 +483,12 @@ Data Tier는 RDS, Redis, OpenSearch로 나뉜다.
 
 Data Tier는 App Subnet이 아니라 Private Data Subnet에 배치된다.
 
-Terraform 코드에서는 VPC module의 output으로 나온 Private Data Subnet ID를  
-RDS, Redis, OpenSearch module에 전달하는 방식으로 연결한다.
+Terraform 코드에서는 VPC Module의 output으로 나온 Private Data Subnet ID를  
+RDS, Redis, OpenSearch Module에 전달하는 방식으로 연결한다.
 
 ---
 
-## ☸️ 13. EKS Module 구조
+## ☸️ 12. EKS Module 구조
 
 EKS 관련 코드는 Cluster와 NodeGroup을 분리하여 관리한다.
 
@@ -540,16 +502,16 @@ EKS 관련 코드는 Cluster와 NodeGroup을 분리하여 관리한다.
 | 구분 | 변경 특성 |
 |---|---|
 | EKS Cluster | 변경 위험도가 높고 자주 바뀌지 않음 |
-| NodeGroup | 워크로드 규모, 비용, 역할에 따라 조정 가능 |
+| NodeGroup | 워크로드 규모와 역할에 따라 조정 가능 |
 | Addon | CoreDNS, kube-proxy, VPC CNI 등 클러스터 구성 요소 관리 |
 | IRSA | Cluster OIDC 기반으로 ServiceAccount별 권한 연결 |
 
-MoMent에서는 Dev와 Prod EKS를 각각 별도 환경에서 구성하며,  
-NodeGroup 규모와 역할은 환경별로 다르게 설정한다.
+MoMent에서는 Dev와 Prod EKS를 각각 별도 Environment에서 구성하며,  
+NodeGroup 규모와 역할은 환경별 기준에 맞게 설정한다.
 
 ---
 
-## 🌉 14. Network Module 구조
+## 🌉 13. Network Module 구조
 
 네트워크 관련 코드는 VPC와 TGW 중심으로 구성된다.
 
@@ -562,11 +524,11 @@ NodeGroup 규모와 역할은 환경별로 다르게 설정한다.
 Network 구성은 다른 모든 리소스의 기반이 된다.
 
 EKS, RDS, Redis, OpenSearch는 모두 VPC와 Subnet 위에 배치되므로,  
-Terraform 코드에서도 Network 계층의 output을 다른 module에서 참조한다.
+Terraform 코드에서도 Network 계층의 output을 다른 Module에서 참조한다.
 
 ---
 
-## 📥 15. Data Pipeline Module 구조
+## 📥 14. Data Pipeline Module 구조
 
 Data Pipeline은 공공데이터 수집과 Batch 처리를 위한 인프라 코드이다.
 
@@ -586,7 +548,7 @@ AWS 이벤트, 저장소, 큐, 권한이 함께 연결된 인프라 구성이다
 
 ---
 
-## 📊 16. Alerting Module 구조
+## 📊 15. Alerting Module 구조
 
 MoMent에서는 AWS Managed Service 레벨 알림을 Terraform으로 관리한다.
 
@@ -604,7 +566,7 @@ CloudWatch 기반 AWS 알림은 Terraform 영역에서 관리한다.
 
 ---
 
-## 🧾 17. moved 파일 구조
+## 🧾 16. moved 파일 구조
 
 Terraform 코드에는 moved-*.tf 파일이 포함될 수 있다.
 
@@ -618,12 +580,12 @@ moved 파일은 Terraform 리소스 주소가 변경되었을 때
 | 리팩토링 안정성 | 코드 구조를 바꾸면서 기존 리소스를 유지 |
 | 운영 안정성 | RDS, Secret, IAM 등 민감 리소스 재생성 방지 |
 
-MoMent에서는 Secret, Alerting 등 일부 리소스 구조를 정리하면서  
+MoMent에서는 일부 리소스 구조를 정리하면서  
 moved 파일을 사용해 state 정합성을 유지하였다.
 
 ---
 
-## 🧱 18. Backend / Provider 구조
+## 🧱 17. Backend / Provider 구조
 
 Terraform은 현재 상태를 관리하기 위해 state가 필요하다.
 
@@ -641,7 +603,7 @@ MoMent에서는 로컬 state가 아니라 원격 backend를 사용하여 상태�
 
 ---
 
-## 🏷️ 19. Naming / Tag 구조
+## 🏷️ 18. Naming / Tag 구조
 
 Terraform 코드에서는 리소스 이름과 태그를 일관되게 관리한다.
 
@@ -652,11 +614,63 @@ Terraform 코드에서는 리소스 이름과 태그를 일관되게 관리한�
 | project_name | MoMent 리소스 식별 |
 | environment | dev, prod, network, shared 구분 |
 | name prefix | 리소스 이름 충돌 방지 |
-| common tags | 비용, 소유자, 환경, 프로젝트 식별 |
+| common tags | 소유자, 환경, 프로젝트 식별 |
 | module tags | 모듈별 리소스 태그 일관성 유지 |
 
 이 구조를 통해 AWS Console에서도 리소스가 어떤 환경과 목적에 속하는지 구분할 수 있다.
 
+---
+
+## 🧪 19. Terraform 코드 기준 적용 구조
+
+Terraform 코드 구조 기준으로 보면 적용 구조는 다음과 같다.
+
+| 단계 | 설명 |
+|---|---|
+| 1 | environment 디렉터리 선택 |
+| 2 | terraform.tfvars로 환경별 값 주입 |
+| 3 | main.tf에서 필요한 Module 호출 |
+| 4 | Module 내부에서 AWS resource 생성 |
+| 5 | outputs.tf로 생성된 값 반환 |
+| 6 | 다른 Module 또는 운영 검증에서 output 참조 |
+| 7 | S3 Backend에 현재 state 저장 |
+| 8 | DynamoDB Lock으로 동시 apply 방지 |
+
+즉, MoMent Terraform은 Environment가 전체 구성을 조립하고,  
+Module이 실제 AWS 리소스를 생성하는 구조이다.
+
+---
+
+## ✅ 20. Terraform 코드 구조의 장점
+
+MoMent의 Terraform 코드 구조는 다음 장점을 가진다.
+
+| 장점 | 설명 |
+|---|---|
+| 환경 분리 | Dev, Prod, Network, Shared를 별도 Root Module로 관리 |
+| 재사용성 | 공통 리소스 구성을 Module로 재사용 |
+| 변경 범위 명확화 | 어떤 Environment와 Module이 변경되는지 Git diff로 확인 가능 |
+| 위험 리소스 보호 | RDS, Redis, OpenSearch, VPC 등 영향도 큰 리소스를 분리 관리 |
+| 운영 정합성 | 실제 AWS 리소스 구성을 코드와 state 기준으로 비교 가능 |
+| 협업 용이성 | PR에서 인프라 변경 내용을 리뷰 가능 |
+| 확장성 | 신규 리소스 추가 시 기존 Module 구조 재사용 가능 |
+
+---
+
+## ⚠️ 21. Terraform 코드 운영 시 주의점
+
+Terraform 구조는 잘못 사용하면 큰 리소스 변경이 발생할 수 있다.
+
+따라서 다음 사항을 주의해야 한다.
+
+| 주의점 | 설명 |
+|---|---|
+| plan 확인 필수 | apply 전 생성, 변경, 삭제 대상을 반드시 확인 |
+| state 직접 수정 금지 | state는 직접 편집하지 않고 moved block 또는 terraform state 명령으로 관리 |
+| Secret 원문 금지 | tfvars나 Git에 실제 Secret 값을 저장하지 않음 |
+| 데이터 리소스 삭제 주의 | RDS, Redis, OpenSearch 삭제 plan은 별도 검토 필요 |
+| 환경 혼동 방지 | dev, prod, network 디렉터리를 잘못 선택하지 않도록 주의 |
+| provider lock 유지 | Provider 버전 변경 시 plan 영향 확인 필요 |
 
 
 ---

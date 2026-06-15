@@ -536,52 +536,6 @@ EKS 구축 시 다음 보안 기준을 적용하였다.
 | 환경 분리 | Dev/Prod VPC 분리 |
 | Node 권한 | Node Role에 과도한 서비스 권한 집중 방지 |
 
----
-
-## 🏁 19. 최종 구축 결과
-
-MoMent EKS 클러스터 구축을 통해 애플리케이션 실행 계층은 다음 구조로 정리되었다.
-
-| 항목 | 결과 |
-|---|---|
-| 실행 환경 | Dev/Prod EKS 클러스터 구성 |
-| 배포 방식 | GitHub Actions + ECR + ArgoCD 기반 GitOps |
-| 네트워크 | Private App Subnet Node + Public ALB Ingress |
-| 보안 | IRSA, Secrets Manager, External Secrets Operator 적용 |
-| 관측성 | Prometheus, Grafana, Alertmanager, Metrics Server 구성 |
-| 확장성 | HPA와 Managed NodeGroup 기반 확장 구조 마련 |
-| 장애 대응 | Pod 재시작, RollingUpdate, ALB Health Check, Monitoring Alert 기반 대응 가능 |
-| 운영성 | Namespace, Application, ServiceAccount 단위로 책임 분리 |
-
----
-
-## 📌 20. EKS 구축 의의
-
-EKS는 MoMent 인프라에서 단순한 컨테이너 실행 환경이 아니라, 배포, 확장, 장애 복구, 관측성, Secret 관리가 만나는 핵심 운영 계층이다.
-
-이번 EKS 구축을 통해 MoMent는 다음 운영 기반을 확보하였다.
-
-| 의의 | 설명 |
-|---|---|
-| 배포 자동화 기반 확보 | GitHub Actions와 ArgoCD를 통한 GitOps 배포 가능 |
-| 서비스 격리 | Backend, AI, Batch를 독립적인 Deployment로 관리 |
-| 안정적인 운영 구조 | RollingUpdate, readinessProbe, livenessProbe, HPA 기반 운영 가능 |
-| 보안 강화 | IRSA와 External Secrets 기반으로 권한과 Secret 관리 분리 |
-| 관측성 확보 | Prometheus/Grafana 기반으로 Pod, Node, Application 상태 확인 가능 |
-| 장애 대응 기반 마련 | ALB Health Check, Pod Self-Healing, Alert Rule 기반 장애 탐지 가능 |
-| 환경 분리 | Dev와 Prod 클러스터를 분리하여 개발 영향이 운영으로 전파되지 않도록 구성 |
-
----
-
-## ✅ 21. 최종 결론
-
-MoMent의 EKS 클러스터는 단순히 애플리케이션을 실행하기 위한 Kubernetes 환경이 아니라, 운영 가능한 서비스 배포 플랫폼으로 구축되었다.
-
-EKS를 통해 Backend API, AI Service, Batch Worker는 각각 독립적으로 배포되고 확장될 수 있으며, ArgoCD를 통해 Git 기준 상태와 실제 클러스터 상태를 지속적으로 동기화할 수 있다.
-
-또한 IRSA, External Secrets Operator, Prometheus/Grafana, AWS Load Balancer Controller를 함께 구성하여 보안, 배포, 관측성, 외부 진입을 하나의 운영 흐름으로 연결하였다.
-
-최종적으로 EKS 구축은 MoMent 인프라의 애플리케이션 실행 계층을 완성하고, 이후 장애 대응, HPA 검증, 모니터링, GitOps 운영을 수행할 수 있는 기반이 되었다.
 
 ---
 

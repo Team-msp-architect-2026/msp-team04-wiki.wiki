@@ -210,7 +210,7 @@ HPA 오토스케일 검증은 Locust 부하 테스트 결과, Grafana 지표, ku
 
 <br>
 
-<img width="1673" height="872" alt="image" src="https://github.com/user-attachments/assets/bdb5ff2e-a8d2-4844-95e4-6046eb8d1d2a" />
+<img width="1173" height="672" alt="image" src="https://github.com/user-attachments/assets/bdb5ff2e-a8d2-4844-95e4-6046eb8d1d2a" />
 
 > **그림 2-1. HPA scale-out 초기 구간**  
 > baseline-1000 부하 테스트 중 `kubectl get hpa` 출력에서 backend-api의 HPA 상태를 확인하였다.  
@@ -218,7 +218,7 @@ HPA 오토스케일 검증은 Locust 부하 테스트 결과, Grafana 지표, ku
 
 <br>
 
-<img width="1673" height="866" alt="image" src="https://github.com/user-attachments/assets/3a4a913d-cee8-48e6-9740-a0409afc2ea9" />
+<img width="1173" height="672" alt="image" src="https://github.com/user-attachments/assets/3a4a913d-cee8-48e6-9740-a0409afc2ea9" />
 
 > **그림 2-2. backend-api replica 5개 증가 확인**  
 > 부하가 증가하면서 backend-api HPA replica 수가 5개까지 증가한 것을 확인하였다.  
@@ -226,7 +226,7 @@ HPA 오토스케일 검증은 Locust 부하 테스트 결과, Grafana 지표, ku
 
 <br>
 
-<img width="1667" height="855" alt="image" src="https://github.com/user-attachments/assets/fa180804-ce8c-43c7-ab6e-516ecaced15a" />
+<img width="1173" height="672" alt="image" src="https://github.com/user-attachments/assets/fa180804-ce8c-43c7-ab6e-516ecaced15a" />
 
 > **그림 2-3. backend-api replica 8개 증가 확인**  
 > 부하 테스트가 진행되면서 backend-api replica 수가 8개까지 증가하였다.  
@@ -234,7 +234,7 @@ HPA 오토스케일 검증은 Locust 부하 테스트 결과, Grafana 지표, ku
 
 <br>
 
-<img width="1667" height="932" alt="image" src="https://github.com/user-attachments/assets/3449da31-9bae-40e2-a5f6-2aec15e07210" />
+<img width="1173" height="672" alt="image" src="https://github.com/user-attachments/assets/3449da31-9bae-40e2-a5f6-2aec15e07210" />
 
 > **그림 2-4. backend-api Pod 증가 및 Running 상태 확인**  
 > `kubectl get pods -n moment-dev` 명령어를 통해 backend-api Pod가 여러 개 생성된 것을 확인하였다.  
@@ -299,7 +299,7 @@ HPA 오토스케일 검증은 Locust 부하 테스트 결과, Grafana 지표, ku
 
 <br>
 
-<img width="1667" height="932" alt="image" src="https://github.com/user-attachments/assets/b62becf6-1887-4cec-82ff-3f72dcee60ab" />
+<img width="1173" height="672" alt="image" src="https://github.com/user-attachments/assets/b62becf6-1887-4cec-82ff-3f72dcee60ab" />
 
 > **그림 5. baseline-1000 테스트 결과**  
 > 1,000 users 기준 부하 테스트 결과이다.  
@@ -315,7 +315,7 @@ HPA 오토스케일 검증은 Locust 부하 테스트 결과, Grafana 지표, ku
 
 <br>
 
-<img width="1665" height="881" alt="image" src="https://github.com/user-attachments/assets/5dd256b8-4d56-49c1-b8a3-4f586d955561" />
+<img width="1173" height="672" alt="image" src="https://github.com/user-attachments/assets/5dd256b8-4d56-49c1-b8a3-4f586d955561" />
 <img width="775" height="298" alt="image" src="https://github.com/user-attachments/assets/bd222e49-ae0c-4b34-b80f-54293ee72801" />
 
 
@@ -333,7 +333,7 @@ HPA 오토스케일 검증은 Locust 부하 테스트 결과, Grafana 지표, ku
 
 <br>
 
-<img width="1672" height="950" alt="image" src="https://github.com/user-attachments/assets/dd502e5b-9e39-4087-9388-ee6dbc37eb1d" />
+<img width="1173" height="672" alt="image" src="https://github.com/user-attachments/assets/dd502e5b-9e39-4087-9388-ee6dbc37eb1d" />
 
 > **그림 7. scale-10000 테스트 결과**  
 > 10,000 users 부하 테스트에서는 실패율이 87.43%까지 증가하였다.  

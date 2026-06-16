@@ -139,13 +139,13 @@ MoMent의 알람 목록은 EKS / Application 알림과 AWS Managed Resource 알�
 | Backend5xxHigh | Backend 5xx 비율 증가 | High | API 오류 급증 | Backend | 5xx rate > 5 percent |
 | BackendLatencyHigh | Backend p95 latency 증가 | High | 사용자 응답 지연 | Backend | p95 > 2s |
 | BackendPodCrashLoop | Backend Pod CrashLoopBackOff | High | 앱 기동 실패 | Backend / Infra | waiting reason |
-| BackendPodRestartSpike | Backend restart 반복 | Medium | 불안정 징후 | Backend / Infra | restart count 증가 |
 | AITargetDown | ai-service metrics target down | High | AI 기능 장애 가능 | AI / Infra | up == 0 |
-| AILatencyHigh | AI 응답 지연 | Medium | AI 리포트 또는 추천 지연 | AI | p95 latency |
 | BatchWorkerUnavailable | batch worker available replica 0 | High | 데이터 처리 중단 | Data / Infra | deployment available |
+| ArgoCDAppDegraded | ArgoCD Application Degraded | High | GitOps 배포 실패 | Infra | app health degraded |
+| BackendPodRestartSpike | Backend restart 반복 | Medium | 불안정 징후 | Backend / Infra | restart count 증가 |
+| AILatencyHigh | AI 응답 지연 | Medium | AI 리포트 또는 추천 지연 | AI | p95 latency |
 | BatchPodRestartSpike | batch worker restart 반복 | Medium | SQS 처리 불안정 | Data / Infra | restart count |
 | HpaMaxedOut | HPA가 max replica 도달 | Medium | capacity 부족 가능 | Infra | current replicas == max replicas |
-| ArgoCDAppDegraded | ArgoCD Application Degraded | High | GitOps 배포 실패 | Infra | app health degraded |
 
 ---
 
@@ -154,23 +154,22 @@ MoMent의 알람 목록은 EKS / Application 알림과 AWS Managed Resource 알�
 | 알람명 | 설명 | 심각도 | 사유 | 담당자 | 지표 |
 |---|---|---|---|---|---|
 | ALBHealthyHostZero | ALB healthy target 0개 | Critical | 외부 API 진입 불가 | Infra | HealthyHostCount < 1 |
+| RDSFailoverEvent | RDS failover 발생 | Critical | DB primary 전환 | Data / Infra | EventBridge / RDS event |
+| RedisFailoverEvent | Redis failover 발생 | Critical | cache 또는 lock 영향 가능 | Backend / Infra | ElastiCache event |
+| OpenSearchRed | OpenSearch cluster red | Critical | 검색 장애 가능 | Search / Infra | ClusterStatus.red |
+| SqsDlqMessagesVisible | DLQ 메시지 존재 | Critical | 처리 실패 데이터 발생 | Data / Infra | DLQ visible > 0 |
 | ALB5xxHigh | ALB 5xx 증가 | High | Backend 또는 Target 오류 | Infra / Backend | HTTPCode_ELB_5XX / Target_5XX |
 | ALBLatencyHigh | ALB TargetResponseTime 증가 | High | API 지연 | Infra / Backend | TargetResponseTime p95 |
 | RDSCPUHigh | RDS CPU 85 percent 이상 | High | DB 부하 위험 | Data / Infra | CPUUtilization |
 | RDSFreeStorageLow | RDS 남은 저장공간 부족 | High | DB 장애 위험 | Data / Infra | FreeStorageSpace |
 | RDSConnectionHigh | DB connection 임계치 근접 | High | connection 고갈 위험 | Backend / Data | DatabaseConnections |
-| RDSFailoverEvent | RDS failover 발생 | Critical | DB primary 전환 | Data / Infra | EventBridge / RDS event |
-| RedisFailoverEvent | Redis failover 발생 | Critical | cache 또는 lock 영향 가능 | Backend / Infra | ElastiCache event |
 | RedisMemoryHigh | Redis memory pressure 증가 | High | eviction 또는 성능 저하 가능 | Backend / Infra | DatabaseMemoryUsagePercentage |
 | RedisEvictionsDetected | Redis eviction 발생 | High | 캐시 손실 또는 메모리 부족 | Backend / Infra | Evictions > 0 |
-| OpenSearchRed | OpenSearch cluster red | Critical | 검색 장애 가능 | Search / Infra | ClusterStatus.red |
 | OpenSearchYellow | OpenSearch cluster yellow | High | replica 또는 node 이상 | Search / Infra | ClusterStatus.yellow |
 | LambdaErrorHigh | Collector Lambda error 발생 | High | 공공데이터 수집 실패 | Data / Infra | Errors > 0 |
-| LambdaThrottleDetected | Lambda throttle 발생 | Medium | 수집 지연 가능 | Data / Infra | Throttles > 0 |
-| SqsDlqMessagesVisible | DLQ 메시지 존재 | Critical | 처리 실패 데이터 발생 | Data / Infra | DLQ visible > 0 |
-| SqsBacklogHigh | SQS backlog 증가 | Medium | batch 처리 지연 | Data / Infra | Visible messages |
 | SqsOldMessageHigh | 오래된 메시지 증가 | High | consumer 정체 | Data / Infra | AgeOfOldestMessage |
-
+| LambdaThrottleDetected | Lambda throttle 발생 | Medium | 수집 지연 가능 | Data / Infra | Throttles > 0 |
+| SqsBacklogHigh | SQS backlog 증가 | Medium | batch 처리 지연 | Data / Infra | Visible messages |
 ---
 
 ## 📊 7. Grafana Dashboard 구성 기준

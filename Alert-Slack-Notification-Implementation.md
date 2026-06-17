@@ -11,19 +11,18 @@
 
 MoMent는 EKS 애플리케이션 상태와 AWS Managed Resource 상태를 함께 감지하기 위해 알림 구조를 두 계층으로 나누어 구현하였다.
 
-| 알림 계층 | 주요 구성 | 감지 대상 |
-|---|---|---|
-| EKS / Application 알림 | PrometheusRule, Alertmanager, Slack Webhook | Pod, Deployment, Service, Application Metric |
-| AWS Managed Resource 알림 | CloudWatch Alarm, SNS, Lambda Slack Notifier | ALB, RDS, Redis, OpenSearch, Lambda, SQS |
-
-최종 알림 흐름은 다음과 같다.
-
 | 구분 | 흐름 |
 |---|---|
 | EKS / Application | Prometheus Metric 수집 → PrometheusRule 조건 평가 → Alertmanager 라우팅 → Slack 알림 |
 | AWS Managed Resource | CloudWatch Alarm 발생 → SNS 전달 → Lambda Slack Notifier 변환 → Slack 알림 |
 
-MoMent의 알림 구현은 단순히 메시지를 보내는 것이 아니라, 장애 발생 시 담당자가 Slack에서 알람명, 심각도, 사유, 담당자, 지표를 확인하고 Grafana Dashboard와 Runbook으로 이어갈 수 있도록 구성하는 것을 목표로 한다.
+<br>
+
+| 알림 계층 | 주요 구성 | 감지 대상 |
+|---|---|---|
+| EKS / Application 알림 | PrometheusRule, Alertmanager, Slack Webhook | Pod, Deployment, Service, Application Metric |
+| AWS Managed Resource 알림 | CloudWatch Alarm, SNS, Lambda Slack Notifier | ALB, RDS, Redis, OpenSearch, Lambda, SQS |
+
 
 ---
 

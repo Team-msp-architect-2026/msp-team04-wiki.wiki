@@ -60,7 +60,7 @@
   - [Frontend 구현](./Frontend-구현)
 
 * 🗂️ 데이터 파이프라인 구현
-  - [공공데이터 배치 파이프라인 구축](./배치-파이프라인-구축)
+  - [공공데이터 배치 파이프라인 구축](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/data-pipeline-Implementation)
 
 * 📊 운영 구현
   - [Monitoring 구축](./Monitoring-구축)

@@ -889,50 +889,6 @@ Secret과 IAM 권한은 Git에 원문을 저장하지 않고, AWS 관리형 서�
 
 </details>
 
----
-
-## 🏁 5. 최종 결론
-
-MoMent 인프라는 초기에는 Multi Account와 Ingress/App/Data VPC를 분리한 이상적인 엔터프라이즈 구조로 설계되었다.
-
-하지만 실제 프로젝트 환경에서는 아래 조건을 함께 고려해야 했다.
-
-- 단일 AWS 계정
-- 제한된 비용
-- 제한된 기간
-- Terraform 적용 가능성
-- EKS / GitOps 운영 난이도
-- 장애 대응 검증 가능성
-
-이에 따라 아키텍처는 다음 방향으로 개선되었다.
-
----
-
-### ✅ 5.1 최종 개선 방향
-
-| 개선 방향 | 설명 |
-|---|---|
-| 과도한 VPC 분리 제거 | App/Data VPC 분리를 Subnet/Security Group 분리로 대체 |
-| 환경 단위 격리 유지 | Dev와 Prod는 VPC 단위로 분리하여 안정성 유지 |
-| Network Hub 유지 | Network VPC와 TGW를 통해 공통 NAT, VPN, 라우팅 허브 구성 |
-| 운영 자동화 강화 | GitHub Actions, ECR, ArgoCD 기반 GitOps 배포 |
-| Secret 관리 개선 | Secrets Manager와 External Secrets Operator 기반 Secret 전달 |
-| 관측성 강화 | Prometheus, Grafana, Alertmanager, CloudWatch, Slack 알림 구성 |
-| 장애 대응 가능성 확보 | RDS, Redis, EKS, ALB, Pod 장애 시나리오 검증 가능한 구조 확보 |
-| 구현 가능성 확보 | 설계 중심 구조에서 Terraform과 Kubernetes로 구현 가능한 구조로 수렴 |
-| 운영 복잡도 완화 | VPC 수와 TGW 라우팅 복잡도를 줄이고 환경 단위 관리 구조로 정리 |
-
----
-
-### 📌 5.2 최종 설계 의의
-
-최종 V4 구조는 다음 기준을 균형 있게 반영한 MoMent 프로젝트의 최종 AWS 클라우드 인프라 설계이다.
-
-- 보안
-- 비용
-- 운영성
-- 구현 가능성
-- 장애 대응 가능성
 
 ---
 

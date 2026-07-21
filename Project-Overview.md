@@ -150,19 +150,6 @@ Transit Gateway를 통해 VPC 간 연결을 구성했습니다.
 
 ---
 
-## 🔗 관련 문서
-
-| 문서 | 링크 |
-|---|---|
-| 문제 정의 | [Problem Definition](./Problem-Definition) |
-| 기술 스택 선정 근거 | [Tech Stack Decisions](./Tech-Stack-Decisions) |
-| 아키텍처 | [Architecture](./Architecture) |
-| 추천 엔진 설계 | [Recommendation Engine Design](./Recommendation-Engine-Design) |
-| AI / LLM 설계 | [AI-LLM-Design](./AI-LLM-Design) |
-| 예약·결제 플로우 | [Reservation & Payment Flow](./Reservation-Payment-Flow) |
-
----
-
 <div align="center">
 
 [◀ 🏠 Home](./Home) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 📄 프로젝트 소개 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [💡 기술 스택 선정 근거 ▶](./Tech-Stack-Decisions)

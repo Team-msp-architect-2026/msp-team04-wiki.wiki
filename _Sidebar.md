@@ -74,7 +74,7 @@
 * 🔴 [Redis 분산 락 검증](./Redis-검증)
 * 🤖 [LLM 응답 품질 검증](./LLM-평가)
 * 🚨 [장애 주입 / 복구 및 RTO·RPO 검증](./Failure-Injection-Recovery-RTO-RPO-Validation)
-* 🔨 [트러블슈팅](./트러블슈팅)
+* 🔨 [트러블슈팅](https://github.com/Team-msp-architect-2026/msp-team04-wiki/issues?q=is%3Aissue%20state%3Aclosed%20label%3A%22type%3Abug%22%20in%3Atitle%20%22Trouble%20Shooting%22)
 * 🔮 [향후 개선 계획](./향후-개선-계획)
 
 ---

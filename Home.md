@@ -91,7 +91,7 @@
 | 💡 기술 스택 선정 근거 | 왜 이 기술인가 — 비교 분석 | [바로가기](기술-스택-선정-근거) |
 | 🖥️ EKS 클러스터 구축 | 노드 그룹 · HPA 설정 상세 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/EKS-Implementation-Document) |
 | 🔁 CI/CD 구축 | OIDC 기반 보안 파이프라인 | [바로가기](GitHub-Actions-CICD-구축) |
-| 🔴 Redis 분산 락 | 동시성 처리 구현 & 검증 | [바로가기](Redis-분산-락-구현) |
+| 🔴 Redis 분산 락 | 동시성 처리 구현 & 검증 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/Redis-%EB%B6%84%EC%82%B0%EB%9D%BD) |
 | 🦗 부하 테스트 | Locust 시나리오 · 결과 분석 | [바로가기](부하-테스트) |
 | 🔨 트러블슈팅 | 실제 트러블슈팅 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/issues?q=is%3Aissue%20state%3Aclosed%20label%3A%22type%3Abug%22%20in%3Atitle%20%22Trouble%20Shooting%22) |
 

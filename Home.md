@@ -93,7 +93,7 @@
 | 🔁 CI/CD 구축 | OIDC 기반 보안 파이프라인 | [바로가기](GitHub-Actions-CICD-구축) |
 | 🔴 Redis 분산 락 | 동시성 처리 구현 & 검증 | [바로가기](Redis-분산-락-구현) |
 | 🦗 부하 테스트 | Locust 시나리오 · 결과 분석 | [바로가기](부하-테스트) |
-| 🔨 트러블슈팅 | 실제 에러 5건 — 증상/원인/해결/교훈 | [바로가기](트러블슈팅) |
+| 🔨 트러블슈팅 | 실제 트러블슈팅 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/issues?q=is%3Aissue%20state%3Aclosed%20label%3A%22type%3Abug%22%20in%3Atitle%20%22Trouble%20Shooting%22) |
 
 ---
 

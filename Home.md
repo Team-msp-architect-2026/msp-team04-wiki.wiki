@@ -87,7 +87,7 @@
 |---|---|---|
 | ❗ 문제 정의 | 저출산 시대 부모의 양육 부담과 정보 파편화 문제 분석 | [바로가기](./Problem-Definition) |
 | ☁️ 인프라 설계 | AWS Well-Architected 기반 전체 설계 | [바로가기](인프라-설계) |
-| 🤖 AI/LLM 설계 | 프로그램 요약 · 후기 요약 · 키워드 추출 구조 | 바로가기 |
+| 🤖 AI/LLM 설계 | 프로그램 요약 · 후기 요약 · 키워드 추출 구조 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/LLM-Architecture) |
 | 💡 기술 스택 선정 근거 | 왜 이 기술인가 — 비교 분석 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/Tech-Stack-Decisions) |
 | 🖥️ EKS 클러스터 구축 | 노드 그룹 · HPA 설정 상세 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/EKS-Implementation-Document) |
 | 🔁 CI/CD 구축 | OIDC 기반 보안 파이프라인 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/CICD-%EA%B5%AC%EC%B6%95) |

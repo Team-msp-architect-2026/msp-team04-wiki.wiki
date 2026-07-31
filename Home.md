@@ -89,7 +89,7 @@
 | ☁️ 인프라 설계 | AWS Well-Architected 기반 전체 설계 | [바로가기](인프라-설계) |
 | 🤖 AI/LLM 설계 | 프로그램 요약 · 후기 요약 · 키워드 추출 구조 | 바로가기 |
 | 💡 기술 스택 선정 근거 | 왜 이 기술인가 — 비교 분석 | [바로가기](기술-스택-선정-근거) |
-| 🖥️ EKS 클러스터 구축 | 노드 그룹 · HPA 설정 상세 | [바로가기](EKS-클러스터-구축) |
+| 🖥️ EKS 클러스터 구축 | 노드 그룹 · HPA 설정 상세 | [바로가기](https://github.com/Team-msp-architect-2026/msp-team04-wiki/wiki/EKS-Implementation-Document) |
 | 🌿 Terraform IaC 구성 | 모듈 구조 · State Lock · GitHub Actions 연동 | [바로가기](Terraform-IaC-구성) |
 | 🔁 CI/CD 구축 | OIDC 기반 보안 파이프라인 | [바로가기](GitHub-Actions-CICD-구축) |
 | 🔴 Redis 분산 락 | 동시성 처리 구현 & 검증 | [바로가기](Redis-분산-락-구현) |

@@ -52,8 +52,7 @@
   - [Redis 분산 락 구현](./Redis-분산락)
 
 * 🤖 AI 기능 구현
-  - [LLM 서비스 구현](./LLM-구현)
-  - [의미 기반 검색 구현](./Semantic-Search-구현)
+  - [LLM 기반 추천 설명 서비스 구현](./LLM-구현)
 
 * 🖥️ 서비스 구현
   - [Backend 구현](./Backend-구현)
